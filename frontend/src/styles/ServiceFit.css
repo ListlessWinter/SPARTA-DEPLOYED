@@ -1,0 +1,55 @@
+.service-page-container.service-compact { box-sizing: border-box; min-height: 100dvh; margin: 0; padding-bottom: 20px; }
+.service-compact .service-topbar { border-bottom: 1px solid #cbb47329; background: #111b22ec; }
+.service-topbar > div { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1120px; width: calc(100% - 48px); min-height: 66px; margin: 0 auto; }
+.service-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.service-brand img { width: 36px; height: 36px; object-fit: contain; }
+.service-brand > span { display: flex; flex-direction: column; gap: 3px; }
+.service-brand strong { color: #dfc384; font-family: 'Cinzel', Georgia, serif; font-size: 19px; line-height: 1.2; letter-spacing: 2px; }
+.service-brand small { color: #9aabb9; font-size: 9px; letter-spacing: .6px; }
+.service-back { display: inline-flex; align-items: center; gap: 7px; color: #c8b27b; font-size: 11px; text-decoration: none; }
+.service-intro { max-width: 1120px; width: calc(100% - 48px); margin: 20px auto 18px; }
+.service-intro > span { color: #c9b47a; font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase; }
+.service-compact .service-intro h1 { margin: 5px 0 4px; font-family: inherit; font-size: clamp(24px, 2.4vw, 30px); font-weight: 600; letter-spacing: -.6px; line-height: 1.3; }
+.service-compact .service-intro p { margin: 0; color: #a0aebb; font-family: inherit; font-size: 12px; line-height: 1.6; }
+.service-compact .service-page-wrapper { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 20px; margin: 0 auto; align-items: start; }
+.service-compact :is(.instructions-section, .form-section) { margin: 0; padding: 20px 22px; height: auto; min-height: 0; overflow: visible; }
+.service-compact :is(.instructions-section, .form-section) h2 { margin: 0 0 12px; font-family: inherit; font-size: 17px; font-weight: 600; text-align: left; letter-spacing: -.2px; }
+.service-compact .instructions-section p { margin: 0; color: #a7b6c3; font-family: inherit; font-size: 12px; line-height: 1.6; }
+.service-compact .instructions-list { display: grid; gap: 12px; margin: 16px 0; padding-left: 20px; font-family: inherit; font-size: 12px; line-height: 1.6; color: #a7b6c3; }
+.service-compact .instructions-list > li { padding-left: 3px; }
+.service-compact .instructions-list > li::marker { color: #c8b47c; font-size: 11px; font-weight: 600; }
+.service-compact .instructions-list strong { display: block; margin-bottom: 3px; color: #e1e6e1; font-size: 12px; font-weight: 500; }
+.service-compact .instructions-list ul { margin: 4px 0 0; padding-left: 17px; }
+.service-help { padding-top: 12px; border-top: 1px solid #b8c6d022; }
+.service-compact .service-help p { font-size: 10px; line-height: 1.65; }
+.service-compact .service-help p + p { margin-top: 6px; }
+.service-help b { font-weight: 500; overflow-wrap: anywhere; color: #c7b581; }
+.service-compact .service-form { display: flex; flex-direction: column; gap: 12px; }
+.service-compact .service-form-group { width: 100%; margin: 0; gap: 6px; font-family: inherit; }
+.service-compact .service-form-group > label, .service-attachment-label { margin: 0; color: #c3ccd2; font-size: 11px; font-weight: 500; }
+.service-attachment-label small { color: #8293a1; font-size: 10px; font-weight: 400; }
+.service-compact .service-form-group input[type='email'] { min-height: 40px; height: 40px; padding: 9px 12px; font: inherit; font-size: 12px; }
+.service-compact .service-form-group textarea { width: 100%; height: clamp(112px, 18vh, 150px); min-height: 112px; max-height: 180px; resize: vertical; padding: 10px 12px; font-family: inherit; font-size: 12px; line-height: 1.6; }
+.service-compact .file-upload { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-width: 0; margin: 0; padding: 9px; border: 1px dashed #96b3af40; border-radius: 9px; background: #121f2666; }
+.service-compact .file-upload > span { min-width: 0; color: #93a5b3; font-size: 10px; overflow-wrap: anywhere; }
+.service-compact .upload-btn { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; overflow: hidden; margin: 0; min-height: 32px; padding: 6px 11px; color: #c4dbd0; background: #234341; border: 1px solid #8bb4a84d; border-radius: 6px; font-family: inherit; font-size: 10px; font-weight: 500; }
+.service-compact .upload-btn input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.service-compact .upload-btn:focus-within { outline: 2px solid #d9bd77; outline-offset: 3px; }
+.service-compact .submit-btn { align-self: flex-end; min-height: 38px; margin: 0; padding: 9px 18px; font-family: inherit; font-size: 11px; }
+.service-compact .status-message { margin: 0; font-family: inherit; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.service-compact .status-message.success { color: #afd2b3; }
+.service-compact .status-message.error { color: #e4ac9e; }
+@media (min-width: 800px) and (max-height: 760px) {
+  .service-intro { margin-top: 14px; margin-bottom: 14px; }
+  .service-compact :is(.instructions-section, .form-section) { padding: 18px 20px; }
+  .service-compact .instructions-list { gap: 9px; margin: 12px 0; }
+  .service-compact .service-form { gap: 10px; }
+}
+@media (max-width: 799px) {
+  .service-compact .service-page-wrapper { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .service-topbar > div, .service-intro, .service-compact .service-page-wrapper { width: calc(100% - 32px); }
+  .service-back { font-size: 10px; }
+  .service-brand img { width: 30px; height: 30px; }
+  .service-brand strong { font-size: 17px; }
+  .service-compact :is(.instructions-section, .form-section) { padding: 20px; }
+}

@@ -1,88 +1,26 @@
-import { useNavigate, useParams } from "react-router-dom";
-import { useState, useEffect } from "react";
-import '../../styles/ADMIN_Event.css';
-import "../../styles/Spectator.css";
-import { API_URL } from "../../config";
-const spartaLogo = "/assets/SPARTA_Logo.svg";
+import { useNavigate, useParams } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Search } from 'lucide-react';
+import EventCards from '../../components/EventCards';
+import { API_URL } from '../../config';
 
-const AllEvent = () => {
-
-  useEffect(() => { document.title = "SPARTA | Event List"; }, []);
-
+export default function AllEvent() {
   const navigate = useNavigate();
-  const [events, setEvents] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
   const { institution } = useParams();
-  const userInstitution = decodeURIComponent(institution);
-
+  const name = decodeURIComponent(institution);
+  const [events, setEvents] = useState([]);
+  const [query, setQuery] = useState('');
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
-    const fetchEvents = async () => {
-      const response = await fetch(`${API_URL}/api/events?institution=${userInstitution}`);
-      const data = await response.json();
-      setEvents(data);
-    };
-    fetchEvents();
-  }, [userInstitution]);
-
-  const handleEventClick = (event) => {
-    navigate(`/spectator/${encodeURIComponent(userInstitution)}/${encodeURIComponent(event.eventName)}`);
-  };
-
-  // Filter events based on search query
-  const filteredEvents = events.filter(event =>
-    event.eventName?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  return (
-    <>
-      <div className="main-container">
-
-        <div className="spectator-header">
-          <div className="header-text">
-            SPARTA SPECTATOR LIVE VIEWING
-          </div>
-        </div>
-
-        <div className="logo-div">
-          <div className="logo-container">
-            <img src={spartaLogo} alt="SPARTA Logo" className="spectator-logo" />
-          </div>
-        </div>
-
-        <h2 className="page-title">Current Events in {userInstitution}</h2>
-
-        <div className="spectator-main-header">
-          <input
-            type="text"
-            className="event-search-bar"
-            placeholder="Search events..."
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
-            style={{ marginRight: "16px", padding: "8px 12px", borderRadius: "6px", border: "1px solid #ccc", fontSize: "16px" }}
-          />
-        </div>
-
-        {filteredEvents.length === 0 ? (
-          <div className="no-events-container">
-            <p className="no-events-message"> There are no on-going events at {userInstitution}</p>
-          </div>
-        ) : (
-          <div className="spectator-event-list">
-            {filteredEvents.map((event) => (
-              <div className='spectator-event-item' key={event._id}>
-                <div className="event-color" style={{ background: event.eventColor ? event.eventColor : '#A96B24' }} onClick={() => handleEventClick(event)}>
-                </div>
-                <div className="event-name" onClick={() => handleEventClick(event)}>
-                  {event.eventName}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-    </>
-  )
-};
-
-export default AllEvent;
+    document.title = `SPARTA | ${name} Events`;
+    let active = true;
+    setLoading(true);
+    fetch(`${API_URL}/api/events?${new URLSearchParams({ institution: name })}`).then(response => response.json()).then(data => { if (active) setEvents(Array.isArray(data) ? data : []); }).catch(error => console.error('Failed to fetch events:', error)).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [name]);
+  const filtered = events.filter(event => event.eventName?.toLowerCase().includes(query.toLowerCase()));
+  return <section aria-label="Institution events">
+    <div className="spec-toolbar"><label className="spec-search"><Search size={16} /><input type="search" aria-label="Search events" placeholder="Search events…" value={query} onChange={e => setQuery(e.target.value)} /></label><span>{loading ? 'Loading events…' : `${filtered.length} ${filtered.length === 1 ? 'event' : 'events'}`}</span></div>
+    <EventCards events={filtered} loading={loading} onOpen={event => navigate(`/spectator/${encodeURIComponent(name)}/${encodeURIComponent(event.eventName)}`)} emptyMessage={query ? 'No events match your search.' : 'No events are available for this institution yet.'} />
+  </section>;
+}

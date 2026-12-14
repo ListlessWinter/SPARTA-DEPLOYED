@@ -1,5 +1,7 @@
 /* ===== Admin dashboard (dark), scoped under .db ===== */
 .db {
+  --sh-muted: #a7adb6;
+  --sh-line: rgba(218, 182, 89, 0.2);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -12,22 +14,15 @@
   font-family: inherit;
 }
 
-/* Staggered entrance */
-.db > * {
-  animation: db-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* Original staggered dashboard entrance; the page shell keeps its fixed size. */
+.db > :is(.db-hero, .db-board) {
+  animation: page-rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
-
-.db > *:nth-child(2) { animation-delay: 0.08s; }
-.db > *:nth-child(3) { animation-delay: 0.16s; }
-.db > *:nth-child(4) { animation-delay: 0.24s; }
-
-.db-stats > * {
-  animation: db-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.db-stats > *:nth-child(2) { animation-delay: 0.14s; }
-.db-stats > *:nth-child(3) { animation-delay: 0.2s; }
-.db-stats > *:nth-child(4) { animation-delay: 0.26s; }
+.db > .db-board { animation-delay: 80ms; }
+.db-stats > * { animation: page-rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.db-stats > :nth-child(2) { animation-delay: 140ms; }
+.db-stats > :nth-child(3) { animation-delay: 200ms; }
+.db-stats > :nth-child(4) { animation-delay: 260ms; }
 
 /* Display titles */
 .db .db-title {
@@ -927,11 +922,6 @@
   to { background-position: -200% 0; }
 }
 
-@keyframes db-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-
 @keyframes db-sweep {
   0%, 20% { background-position: 150% 0; }
   70%, 100% { background-position: -100% 0; }
@@ -1063,28 +1053,63 @@
 }
 
 /* The breadcrumb only repeats the page title here */
-.sh-main:has(> .db) > .breadcrumbs {
+.sh-main:has(> .sh-page-content > .db) > .breadcrumbs {
   display: none;
 }
 
-/* Lighter charcoal surfaces so the dashboard is not a wall of black */
+/* Dark stonework with warm gold edges. */
 .db-card,
 .db-stat {
-  background: linear-gradient(180deg, #2b2b32 0%, #222228 100%);
-  border-color: rgba(255, 255, 255, 0.09);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(148, 169, 197, 0.08), transparent 65%),
+    linear-gradient(145deg, #252b33 0%, #181d24 100%);
+  border-color: rgba(218, 182, 89, 0.3);
+  box-shadow: 0 12px 30px rgba(5, 9, 14, 0.3), inset 0 1px rgba(255, 222, 162, 0.07);
+}
+
+.db-card::before {
+  background: linear-gradient(90deg, transparent, #d7b264, transparent);
+}
+
+.db-card::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 34px;
+  height: 34px;
+  background: url("../assets/decor/gold-corner.svg") center / contain no-repeat;
+  transform: scaleX(-1);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.db-card .db-title {
+  color: #f0d89f;
+}
+
+.db .db-calendar-card .db-stat {
+  background: linear-gradient(145deg, #202730, #151b22);
+  border-color: rgba(218, 182, 89, 0.22);
+}
+
+.db .db-calendar-card .db-stat-icon {
+  background: radial-gradient(circle at 30% 20%, #303a46, #151b22);
 }
 
 .db-hero {
   background:
-    radial-gradient(50% 120% at 88% 50%, rgba(195, 152, 43, 0.24) 0%, transparent 60%),
-    linear-gradient(135deg, #34343c 0%, #222228 100%);
+    radial-gradient(50% 120% at 88% 50%, rgba(213, 166, 69, 0.22) 0%, transparent 65%),
+    linear-gradient(135deg, #2c343e 0%, #151b22 100%);
+  border-color: rgba(218, 182, 89, 0.38);
 }
 
 .db-match,
 .db-camp {
-  background: #1c1c21;
+  background: linear-gradient(140deg, #202730, #151b22);
+  border-color: rgba(218, 182, 89, 0.18);
 }
 
 .db-match:hover {
-  background: #26262c;
+  background: #2a333e;
 }

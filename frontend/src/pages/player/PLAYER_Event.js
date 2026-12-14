@@ -1,86 +1,34 @@
-import PlayerMainLayout from "../../components/P_MainLayout";
-import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { MdEventNote } from "react-icons/md";
-import '../../styles/ADMIN_Event.css';
-import { API_URL } from "../../config";
+import PlayerMainLayout from '../../components/P_MainLayout';
+import EventCards from '../../components/EventCards';
+import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { API_URL } from '../../config';
 
-const PlayerEvent = () => {
-
-  useEffect(() => { document.title = "SPARTA | Events"; }, []);
-
+export default function PlayerEvent() {
   const navigate = useNavigate();
   const [events, setEvents] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
+  const [loading, setLoading] = useState(true);
   const user = JSON.parse(localStorage.getItem('auth'));
-
-  //Fetch Events
+  const institution = user?.institution?.name || user?.institution || '';
+  const email = user?.email || '';
+  const role = user?.role || '';
+  useEffect(() => { document.title = 'SPARTA | Events'; }, []);
   useEffect(() => {
-    const fetchEvents = async () => {
-      const response = await fetch(`${API_URL}/api/active-events?institution=${user?.institution}&email=${user.email}&role=${user.role}`);
-      const data = await response.json();
-      setEvents(data);
-    };
-    fetchEvents();
-  }, [user?.institution, user.email, user.role]);
-
-  // Selected Event button nav
-  const handleEventClick = (event) => {
-    navigate(`/event/${encodeURIComponent(event.eventName)}`);
-  };
-
-  // Filter events based on search query
-  const filteredEvents = events.filter(event =>
-    event.eventName?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  return (
-    <PlayerMainLayout>
-      <div className="event-list-container">
-        <div className="event-main-header">
-          <input
-            type="text"
-            className="event-search-bar"
-            placeholder="Search events..."
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
-            style={{ marginRight: "16px", padding: "8px 12px", borderRadius: "6px", border: "1px solid #ccc", fontSize: "16px" }}
-          />
-        </div>
-
-        {events.length === 0 ? (
-          <div className="no-events">
-            <MdEventNote size={"50"} />
-            <p>There are no on-going events found in your institution.  <br />Please wait for further announcements.</p>
-          </div>
-        ) : (
-
-          <div className="event-list">
-            {filteredEvents.map((event) => (
-              <div className='event-item' key={event._id}>
-                <div className="event-color" style={{ background: event.eventColor ? event.eventColor : '#A96B24' }} onClick={() => handleEventClick(event)}>
-
-                </div>
-
-                <div className="event-name" onClick={() => handleEventClick(event)}>
-                  {event.eventName}
-                  <p>
-                    {event?.eventStartDate
-                      ? new Date(event.eventStartDate).toLocaleDateString()
-                      : "Loading..."}{" "}
-                    -{" "}
-                    {event?.eventEndDate
-                      ? new Date(event.eventEndDate).toLocaleDateString()
-                      : "Loading..."}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </PlayerMainLayout>
-  )
-};
-
-export default PlayerEvent;
+    let active = true;
+    setLoading(true);
+    fetch(`${API_URL}/api/active-events?${new URLSearchParams({ institution, email, role })}`)
+      .then(response => response.json())
+      .then(data => { if (active) setEvents(Array.isArray(data) ? data : []); })
+      .catch(error => console.error('Unable to load events:', error))
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [institution, email, role]);
+  const filteredEvents = events.filter(event => event.eventName?.toLowerCase().includes(searchQuery.toLowerCase()));
+  return <PlayerMainLayout>
+    <div className="event-list-container">
+      <div className="player-event-toolbar"><label htmlFor="player-event-search">Find your event</label><input id="player-event-search" type="search" placeholder="Search events…" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} /><span>{loading ? 'Loading events…' : `${filteredEvents.length} ${filteredEvents.length === 1 ? 'event' : 'events'}`}</span></div>
+      <EventCards events={filteredEvents} loading={loading} onOpen={event => navigate(`/event/${encodeURIComponent(event.eventName)}`)} emptyMessage={searchQuery ? 'No events match your search.' : 'No active events are available in your institution yet.'} />
+    </div>
+  </PlayerMainLayout>;
+}

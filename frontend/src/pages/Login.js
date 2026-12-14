@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Mail, Lock, KeyRound, Eye, EyeOff, ArrowRight, LoaderCircle,
-  CircleCheck, CircleAlert,
+  CircleCheck, CircleAlert, Play,
 } from 'lucide-react';
-import LoginScene from '../components/LoginScene';
+import LoginScene, { LoginGuardians } from '../components/LoginScene';
+import LoginIntro, { markLoginVisited, shouldPlayLoginIntro } from '../components/LoginIntro';
 import DemoToasts from '../components/DemoToasts';
 import { Meander } from '../components/SpartanDecor';
 import '../styles/Login.css'; // shared classes (role buttons, modals) still used by other pages
@@ -26,6 +27,9 @@ const ROLE_LABELS = {
 };
 
 export default function LoginPage() {
+  const location = useLocation();
+  const [showIntro, setShowIntro] = useState(shouldPlayLoginIntro);
+  const introFocusRequested = useRef(false);
   const [role, setRole] = useState('admin');
   const [formData, setFormData] = useState({
     email: '',
@@ -40,9 +44,26 @@ export default function LoginPage() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const navigate = useNavigate();
+  useEffect(() => { markLoginVisited(); }, []);
+  useEffect(() => {
+    // Consume the logout-only bypass so a later refresh can play the intro again.
+    if (location.state?.skipIntro) navigate('/', { replace: true, state: null });
+  }, [location.state, navigate]);
   useEffect(() => { document.title = "SPARTA | Login"; }, []);
   const isAdminGroup = role !== 'player';
   const usesAccessKey = role === 'co-organizer' || role === 'sub-organizer';
+
+  const finishIntro = useCallback((focusForm = false) => {
+    introFocusRequested.current = focusForm;
+    setShowIntro(false);
+  }, []);
+
+  useEffect(() => {
+    if (!showIntro && introFocusRequested.current) {
+      introFocusRequested.current = false;
+      document.querySelector('.lp-form input')?.focus({ preventScroll: true });
+    }
+  }, [showIntro]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -99,12 +120,12 @@ export default function LoginPage() {
 
   return (
     <div className="lp">
-      <DemoToasts
+      {!showIntro && <DemoToasts
         toasts={[
           { icon: 'construction', text: 'Under construction: UI/UX redesigning in progress...' },
           { icon: 'info', text: 'This is a demo presentation. No authorization required.' },
         ]}
-      />
+      />}
       {/* Success Modal */}
       {showLoginSuccess && (
         <div className="lp-modal-overlay">
@@ -133,15 +154,15 @@ export default function LoginPage() {
 
       <LoginScene />
 
-      <main className="lp-main">
+      <main className="lp-main" aria-hidden={showIntro || undefined} inert={showIntro ? '' : undefined}>
         <div className="lp-temple">
           <div className="lp-pediment" aria-hidden="true">
             <svg viewBox="0 0 600 64" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="lp-pediment-stone" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#424249" />
-                  <stop offset="0.55" stopColor="#29292d" />
-                  <stop offset="1" stopColor="#1a1a1d" />
+                  <stop offset="0" stopColor="#fffdf5" />
+                  <stop offset="0.55" stopColor="#e5e0d7" />
+                  <stop offset="1" stopColor="#bcb6ad" />
                 </linearGradient>
               </defs>
               <polygon className="lp-pediment-roof" points="300,2 596,62 4,62" />
@@ -288,8 +309,15 @@ export default function LoginPage() {
             <span className="lp-col outer" aria-hidden="true"><i /></span>
           </div>
           <div className="lp-steps" aria-hidden="true"><i /><i /><i /></div>
+          <LoginGuardians />
         </div>
       </main>
+      {!showIntro && (
+        <button type="button" className="lp-replay" onClick={() => setShowIntro(true)}>
+          <Play size={13} /> Replay intro
+        </button>
+      )}
+      {showIntro && <LoginIntro onComplete={finishIntro} />}
     </div>
   );
 }

@@ -1,0 +1,116 @@
+.sh--event-overview .eo-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.sh--event-overview .eo-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  padding: 18px 24px 22px;
+  border: 1px solid rgba(218, 182, 89, .25);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 0 0, #dab65912, transparent 65%), linear-gradient(130deg, #252c34, #171d24);
+  box-shadow: 0 12px 30px #00000024, inset 0 1px #ffffff06;
+}
+
+.eo-hero-copy { position: relative; z-index: 1; min-width: 0; flex: 1; }
+.eo-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #d7b972; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+.sh.sh--event-overview .eo-hero h2 { margin: 8px 0; color: #f1eee7; font-family: inherit; font-size: clamp(26px, 2.3vw, 32px); font-weight: 600; letter-spacing: -.7px; line-height: 1.22; overflow-wrap: anywhere; }
+.sh.sh--event-overview .eo-hero p { max-width: 670px; min-height: 22px; margin: 0; font-size: 13px; line-height: 1.8; color: #adb4be; }
+.eo-institution { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 11px; line-height: 1.5; color: #bdc2ca; }
+.eo-institution svg { flex-shrink: 0; color: #b49b61; }
+.eo-status { position: relative; z-index: 1; display: inline-flex; align-items: center; flex-shrink: 0; gap: 7px; padding: 6px 11px; border: 1px solid #b7b7b733; border-radius: 30px; background: #11171d77; color: #babfc6; font-size: 10px; font-weight: 500; white-space: nowrap; }
+.eo-status > span { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.eo-status--in-progress { color: #a9c9aa; border-color: #a9c9aa35; }
+.eo-status--upcoming { color: #e0c481; border-color: #e0c48135; }
+.eo-watermark { position: absolute; right: 35px; bottom: -24px; z-index: -1; opacity: .055; color: #e0c481; transform: rotate(-12deg); pointer-events: none; }
+.eo-hero-key { position: absolute; bottom: 0; left: 20px; width: calc(100% - 40px); color: #d3b572; opacity: .19; }
+
+.eo-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sh--event-overview .eo-fact { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; min-height: 100px; padding: 14px 18px; border: 1px solid #c1cad019; border-radius: 15px; background: linear-gradient(145deg, #242b32, #1a2027); box-shadow: inset 0 1px #ffffff04; }
+.eo-fact-label { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 3px; color: #b4a279; font-size: 10px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+.eo-fact-label svg { color: #cbb276; }
+.eo-fact strong { color: #ecece7; font-size: 14px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.eo-fact-secondary { color: #929ca9; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.eo-placeholder { width: 70%; height: 17px; margin-top: 2px; border-radius: 4px; background: #a2acb511; }
+.eo-placeholder--short { width: 45%; height: 11px; }
+
+.eo-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 12px; }
+.sh.sh--event-overview .eo-section-heading h3 { margin: 0; color: #e9e8e4; font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: -.25px; }
+.sh.sh--event-overview .eo-section-heading p { margin: 0; color: #8e99a7; font-size: 11px; }
+.eo-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sh--event-overview .eo-action { position: relative; display: flex; align-items: flex-start; gap: 14px; min-width: 0; min-height: 112px; padding: 16px 18px; border: 1px solid #70aaa14d; border-radius: 14px; background: linear-gradient(130deg, #1b3d3e, #172d32); color: #edede8; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 6px 16px #00000015; transition: border-color .2s ease, background .2s ease, box-shadow .2s ease; }
+.sh--event-overview .eo-action:not(:disabled):hover { border-color: #9cc9bda6; background: linear-gradient(130deg, #255152, #1b3b40); box-shadow: 0 10px 24px #00000026; }
+.eo-action-icon { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border: 1px solid #d8b76040; border-radius: 11px; color: #e1c788; background: #d8b7600c; }
+.eo-action-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding-right: 14px; }
+.eo-action-title { display: flex; align-items: center; gap: 10px; color: #f0f1e9; font-size: 16px; font-weight: 600; letter-spacing: -.3px; line-height: 1.4; }
+.eo-action-count { display: inline-flex; align-items: center; justify-content: center; min-width: 23px; height: 21px; padding: 0 5px; border: 1px solid #dbc38233; border-radius: 6px; background: #dbc3820b; color: #d9c184; font-size: 10px; font-weight: 500; }
+.eo-action-description { max-width: 340px; color: #b0c3c4; font-size: 12px; font-weight: 400; line-height: 1.6; }
+.eo-action-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 0; color: #e1c788; font-size: 11px; font-weight: 500; }
+.eo-action-arrow { position: absolute; top: 18px; right: 16px; color: #8fb6af; transition: color .2s ease; }
+.eo-action:hover .eo-action-arrow { color: #dfc482; }
+.eo-action:disabled .eo-action-arrow { display: none; }
+.sh--event-overview .eo-error { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 20px; border: 1px solid #dc9d8540; border-radius: 12px; background: #dc9d8509; }
+.sh.sh--event-overview .eo-error p { margin: 0; color: #e1b4a2; font-size: 13px; }
+
+@media (min-width: 901px) and (max-width: 1150px) {
+  .sh--event-overview .eo-hero { gap: 16px; padding-inline: 20px; }
+  .sh--event-overview .eo-action { gap: 10px; padding: 16px; }
+  .eo-action-icon { flex-basis: 34px; height: 34px; }
+  .eo-action-icon svg { width: 22px; }
+  .eo-action-copy { padding-right: 0; }
+  .eo-action-arrow { display: none; }
+}
+
+@media (min-width: 901px) {
+  .sh.sh--event-overview .sh-main { padding-bottom: 16px; }
+}
+
+@media (min-width: 901px) and (max-height: 780px) {
+  .sh--event-overview .eo-page { gap: 12px; }
+  .sh--event-overview .eo-hero { padding: 14px 20px 18px; }
+  .sh.sh--event-overview .eo-hero h2 { font-size: 28px; margin: 6px 0; }
+  .sh.sh--event-overview .eo-hero p { line-height: 1.6; }
+  .eo-institution { margin-top: 8px; }
+  .sh--event-overview .eo-fact { padding: 12px 16px; min-height: 92px; }
+  .eo-section-heading { margin-bottom: 10px; }
+  .sh--event-overview .eo-action { padding: 14px 16px; min-height: 104px; }
+  .eo-action-description { line-height: 1.5; }
+}
+
+@media (min-width: 901px) and (max-width: 1150px) and (max-height: 780px) {
+  .eo-status { position: absolute; top: 14px; right: 16px; }
+  .sh--event-overview .eo-hero { padding-top: 18px; }
+  .eo-action-description { display: none; }
+  .sh--event-overview .eo-action { min-height: 82px; }
+  .sh--event-overview .eo-fact { padding-inline: 12px; }
+  .eo-fact strong { font-size: 13px; }
+}
+
+@media (max-width: 640px) {
+  .sh--event-overview .eo-page { gap: 20px; }
+  .sh--event-overview .eo-hero { flex-direction: column; gap: 18px; padding: 24px 22px; border-radius: 16px; }
+  .sh.sh--event-overview .eo-hero h2 { font-size: 28px; letter-spacing: -.6px; }
+  .sh.sh--event-overview .eo-hero p { font-size: 12px; }
+  .eo-institution { margin-top: 16px; font-size: 10px; }
+  .eo-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sh--event-overview .eo-fact { min-height: 0; padding: 18px 20px; }
+  .eo-actions { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sh--event-overview .eo-action { min-height: 0; padding: 20px; gap: 14px; }
+  .eo-action-icon { flex-basis: 40px; height: 40px; border-radius: 11px; }
+  .eo-action-icon svg { width: 22px; }
+  .eo-action-title { font-size: 16px; }
+  .eo-action-description { font-size: 11px; }
+  .eo-section-heading { margin-bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh--event-overview .eo-action, .eo-action-arrow { transition: none; }
+}

@@ -1,0 +1,178 @@
+.lp-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff6e7;
+  background: #100a12;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.lp-intro-sky,
+.lp-intro-battlefield,
+.lp-intro-clouds,
+.lp-intro-vignette {
+  position: absolute;
+  inset: -5%;
+  pointer-events: none;
+}
+
+.lp-intro-sky {
+  background: url('../assets/olympus-night.webp') center bottom / cover no-repeat;
+  transform: translateY(-18%) scale(1.16);
+}
+
+.lp-intro-battlefield {
+  background: url('../assets/olympus-battlefield.webp') center 65% / cover no-repeat;
+  transform-origin: 50% 72%;
+}
+
+.lp-intro-clouds {
+  inset: -30%;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 12% 55%, #d0c5d4 0%, transparent 42%),
+    radial-gradient(ellipse at 87% 63%, #eee2d7 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 80%, #a89ba9 0%, transparent 55%);
+  filter: blur(22px);
+}
+
+.lp-intro-vignette {
+  background: radial-gradient(ellipse at 50% 45%, transparent 25%, rgba(9, 6, 12, 0.65) 100%);
+}
+
+.lp-intro-title {
+  position: absolute;
+  top: 33%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-shadow: 0 4px 30px #0c070c;
+}
+
+.lp-intro-title span {
+  color: #e8c790;
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.lp-intro-title strong {
+  margin: 14px 0 20px;
+  padding-left: 0.22em;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(44px, 7vw, 100px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.lp-intro-title i {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8c790, transparent);
+}
+
+.lp-intro-footer {
+  position: absolute;
+  inset: auto 32px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lp-intro-caption {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px #09060c;
+}
+
+.lp-intro-skip,
+.lp-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid rgba(232, 199, 144, 0.4);
+  border-radius: 8px;
+  background: rgba(15, 10, 17, 0.72);
+  color: #f0dfc5;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.lp-intro-skip:hover,
+.lp-replay:hover {
+  border-color: #e8c790;
+  background: rgba(74, 36, 47, 0.9);
+}
+
+.lp-intro-skip:focus-visible,
+.lp-replay:focus-visible {
+  outline: 2px solid #e8c790;
+  outline-offset: 4px;
+}
+
+.lp-replay {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 5;
+}
+
+.lp-intro-ready { animation: lp-intro-exit 5.4s linear both; }
+.lp-intro-ready .lp-intro-battlefield { animation: lp-intro-approach 5.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.lp-intro-ready .lp-intro-sky { animation: lp-intro-ascent 5.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.lp-intro-ready .lp-intro-clouds { animation: lp-intro-cloud-pass 5.4s ease-in-out both; }
+.lp-intro-ready .lp-intro-title { animation: lp-intro-title 5.4s ease both; }
+
+@keyframes lp-intro-approach {
+  0% { transform: scale(1.02) translateY(0); filter: brightness(0.75); opacity: 1; }
+  35% { transform: scale(1.28) translateY(3%); filter: brightness(1); opacity: 1; }
+  65% { transform: scale(1.5) translateY(48%); filter: brightness(1.1); opacity: 0; }
+  100% { transform: scale(1.6) translateY(80%); opacity: 0; }
+}
+
+@keyframes lp-intro-ascent {
+  0%, 25% { transform: translateY(-18%) scale(1.16); }
+  75%, 100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes lp-intro-cloud-pass {
+  0%, 18% { opacity: 0; transform: translateY(65%) scale(1); }
+  48% { opacity: 1; transform: translateY(5%) scale(1.25); }
+  70% { opacity: 0.8; transform: translateY(-30%) scale(1.4); }
+  100% { opacity: 0; transform: translateY(-100%) scale(1.6); }
+}
+
+@keyframes lp-intro-title {
+  0% { opacity: 0; transform: translateY(12px); }
+  15%, 30% { opacity: 1; transform: translateY(0); }
+  48%, 100% { opacity: 0; transform: translateY(-35px); }
+}
+
+@keyframes lp-intro-exit {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+
+@media (max-width: 600px) {
+  .lp-intro-footer { inset: auto 20px 20px; }
+  .lp-intro-caption { font-size: 9px; letter-spacing: 0.12em; }
+  .lp-replay { left: 12px; bottom: 12px; padding: 8px 12px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-intro { display: none; }
+  .lp-replay { display: none; }
+}

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/Register.css';
 import { API_URL } from "../config";
-const loginImg = "/assets/LoginIMG.svg";
+const spartaLogo = "/assets/SPARTA_Logo.svg";
 
 export default function RegisterPage() {
   const [role, setRole] = useState('admin');
@@ -101,7 +101,9 @@ export default function RegisterPage() {
     <div className="register-container">
       <div className="register-box">
         <div className="register-right">
-          <img src={loginImg} alt="Login Illustration" className="register-image" />
+          <img src={spartaLogo} alt="" className="register-image" />
+          <h1 className="register-brand">SPARTA</h1>
+          <p className="register-tagline">Sports planning and resource tracking</p>
         </div>
 
         <div className="register-left">

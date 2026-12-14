@@ -271,16 +271,10 @@ const CreateGame = () => {
                         <p>No teams available for this event.</p>
                       ) : (
                         <>
-                          <button type="button" 
+                          <button type="button" className="sp-choice" aria-pressed={selectedTeams.length === availableTeams.length}
                             onClick={() => {
                               const allSelected = selectedTeams.length === availableTeams.length;
                               setSelectedTeams(allSelected ? [] : availableTeams.map((t) => t.teamName));
-                            }}
-                            style={{
-                              margin: "5px 0 5px", padding: "5px 10px",
-                              backgroundColor: selectedTeams.length === availableTeams.length ? "#b95454ff" : "#18593cff", 
-                              color: "white", border: "none", borderRadius: "6px", cursor: "pointer",
-                              transition: "background-color 0.2s ease",
                             }}
                           >
                             {selectedTeams.length === availableTeams.length ? "Unselect All" : "Select All"}
@@ -290,12 +284,7 @@ const CreateGame = () => {
                             {availableTeams.map((team) => (
                               <button
                                 key={team._id} type="button" onClick={() => toggleTeamSelection(team.teamName)}
-                                style={{
-                                  margin: "5px", padding: "8px 12px",
-                                  backgroundColor: selectedTeams.includes(team.teamName) ? "#181b59" : "#ccc",
-                                  color: "white", border: "none", borderRadius: "5px", cursor: "pointer",
-                                  transition: "background-color 0.2s ease",
-                                }}
+                                className="sp-choice" aria-pressed={selectedTeams.includes(team.teamName)}
                               >
                                 {team.teamName}
                               </button>
@@ -313,11 +302,7 @@ const CreateGame = () => {
                       {["Single Elimination", "Double Elimination", "Round Robin", "Bracket"].map((type) => (
                         <button
                           key={type} type="button" onClick={() => setBracketType(type)}
-                          style={{
-                            margin: "5px", padding: "8px 12px",
-                            backgroundColor: bracketType === type ? "#181b59" : "#ccc",
-                            color: "white", border: "none", borderRadius: "5px", cursor: "pointer",
-                          }}
+                          className="sp-choice" aria-pressed={bracketType === type}
                         >
                           {type}
                         </button>

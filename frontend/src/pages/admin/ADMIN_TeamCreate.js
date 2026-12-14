@@ -130,7 +130,7 @@ const CreateTeam = () => {
             <h2>Team Creation Form</h2>
           </div>
 
-          <div style={{width: "inherit", padding: "10px 10px", borderLeft: "1px solid rgb(176, 176, 176)", borderRight: "1px solid rgb(176, 176, 176)", textAlign: "center", fontFamily: "Poppins, Sans-Serif"}}>
+          <div className="team-form-intro">
               <h4>Create a New Team for {decodedEventName}</h4>
               <p style={{margin: "5px 0", fontStyle: "italic", color: "#777"}}>Please fill out the form below to create a new team. Ensure all details are accurate before submission.</p>
           </div>
@@ -139,8 +139,8 @@ const CreateTeam = () => {
             
             <form className="team-form" onSubmit={handleCreate}>
 
-              <div style={{ display: "flex", flexDirection: "row", gap: "50px", justifyContent: "space-evenly" }}>
-                <div style={{ display: "flex", flexDirection: "column", width: "250px", margin: "5px", padding: "5px" }}>
+              <div className="team-form-grid">
+                <div className="team-form-column">
                   <div className="input-group">
                     <input
                       type="text"
@@ -175,7 +175,7 @@ const CreateTeam = () => {
                   </div>
                 </div>
 
-                <div style={{ display: "flex", flexDirection: "column", width: "250px", margin: "5px", padding: "5px", textAlign: "center" }}>
+                <div className="team-form-column">
                   <div>
                     <label className="color-picker">
                       Team Color:

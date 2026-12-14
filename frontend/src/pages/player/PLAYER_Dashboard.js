@@ -171,11 +171,12 @@ const PlayerDashboard = () => {
       .slice(0, 5);
   
   return (
-    <PlayerMainLayout>
-    <div className="dashboard-page-container" style={{flexDirection: "row"}}>
+    <PlayerMainLayout className="sh--dashboard sh--player-dashboard">
+    <div className="dashboard-page-container">
 
       <div className="dashboard-main-content">
         <div className="calendar-container">
+          <div className="player-panel-heading"><h2>Match calendar</h2><span>Choose a date to view matches</span></div>
           <Calendar 
             onChange={onChange} 
             value={date} 
@@ -189,18 +190,15 @@ const PlayerDashboard = () => {
       </div>
 
         <div className="upcoming-events" style={{margin: "0px"}}>
-          <h3 style={{borderBottom: "1px solid #bcc7dd"}}>UPCOMING GAMES</h3>
+          <div className="player-panel-heading"><h2>Upcoming games</h2><span>Your next matches</span></div>
           {loading ? (
             <p>Loading events...</p>
           ) : upcomingEvents.length > 0 ? (
             <ul>
               {upcomingEvents.map((event, index) => (
                 <li key={index} className="upcoming-event">
-                  <strong>{formatEventDate(event.date)} • {event.time}</strong>
-                  <br />
-                  {event.title} - {event.teams}
-                  <br />
-                  <span className="location">📍 {event.location}</span>
+                  <div className="player-match-meta"><strong>{formatEventDate(event.date)} • {event.time}</strong><span className="location">📍 {event.location}</span></div>
+                  <div className="player-match-content"><span className="player-match-title">{event.title}</span><span className="player-match-teams">{event.teams}</span></div>
                 </li>
               ))}
             </ul>

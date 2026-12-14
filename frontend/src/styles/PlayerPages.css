@@ -1,0 +1,136 @@
+.sh.sh--player .sp-page-heading { min-height: 108px; padding: 18px 22px 24px; gap: 18px; margin-bottom: 20px; border-radius: 16px; }
+.sh.sh--player .sp-heading-icon { flex-basis: 44px; height: 44px; border-radius: 12px; }
+.sh.sh--player .sp-heading-icon svg { width: 23px; }
+.sh.sh--player .sp-page-heading h2 { margin: 5px 0; font-family: inherit; font-size: 27px; letter-spacing: -.6px; }
+.sh.sh--player .sp-page-heading p { font-size: 12px; line-height: 1.6; }
+.sh.sh--player .dashboard-page-container { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 18px; }
+.sh.sh--player .dashboard-main-content { display: block; width: 100%; min-width: 0; margin: 0; }
+.sh.sh--player :is(.calendar-container, .upcoming-events) { width: 100%; max-width: 100%; min-height: 0; height: auto; padding: 18px; margin: 0; border-radius: 16px; }
+.player-panel-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
+.sh.sh--player .player-panel-heading h2 { margin: 0; font-family: inherit; color: #e7e9e4; font-size: 14px; font-weight: 600; }
+.player-panel-heading > span { color: #939eaa; font-size: 10px; }
+.sh.sh--player .custom-calendar { width: 100%; max-width: 100%; margin: 0; font-family: inherit; }
+.sh.sh--player .custom-calendar .react-calendar__navigation { height: 36px; margin-bottom: 14px; }
+.sh.sh--player .custom-calendar .react-calendar__navigation button { min-width: 30px; font: inherit; font-size: 13px; border-radius: 8px; }
+.sh.sh--player .custom-calendar .react-calendar__month-view__weekdays__weekday { font-size: 9px; padding: 8px 0; }
+.sh.sh--player .custom-calendar .react-calendar__tile { min-width: 0; height: 46px; padding: 5px; border: 1px solid transparent; border-radius: 8px; box-shadow: none; font: inherit; font-size: 12px; }
+.sh.sh--player .custom-calendar :is(.react-calendar__tile--has-event, .react-calendar__tile--event-range) { border-color: #d8bb6b33; background: #d8bb6b09; }
+.sh.sh--player .upcoming-events ul { display: grid; gap: 8px; width: 100%; padding: 0; margin: 0; list-style: none; }
+.sh.sh--player .upcoming-events li { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 0; height: auto; padding: 8px 12px; margin: 0; text-align: left; border: 1px solid #b8c4cc1c; border-left: 2px solid #c9ae66; border-radius: 9px; font-size: 11px; line-height: 1.4; }
+.sh.sh--player .upcoming-events li strong { color: #d8bf7e; font-size: 10px; }
+.player-match-title { color: #e7e9e6; font-size: 12px; font-weight: 500; }
+.player-match-teams { color: #b0bac4; font-size: 11px; }
+.sh.sh--player .upcoming-events .location { color: #919eac; font-size: 10px; }
+.player-match-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3px 10px; }
+.player-match-content { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.sh.sh--player .player-profile-container { display: block; width: 100%; padding: 0; margin: 0; }
+.sh.sh--player .profile-actions { margin: 0 0 12px; gap: 8px; }
+.sh.sh--player .profile-view { grid-template-columns: minmax(220px, .8fr) minmax(0, 2fr); gap: 18px; align-items: start; }
+.sh.sh--player .sh-page-content :is(.player-main-card, .other-info-card, .profile-form) { min-height: 0; height: auto; padding: 18px; border-radius: 16px; }
+.sh.sh--player .profile-pic { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; max-width: none; padding: 0; margin: 0 0 18px; text-align: left; }
+.sh.sh--player .profile-pic img { width: 64px; height: 64px; border-radius: 14px; }
+.sh.sh--player .profile-pic p { margin: 0; }
+.sh.sh--player .profile-pic p:first-of-type { font-size: 13px; }
+.sh.sh--player .profile-pic p:last-of-type { margin-top: 5px; font-size: 10px; line-height: 1.5; }
+.sh.sh--player .profile-details { margin-top: 0; }
+.sh.sh--player .other-info-card .profile-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sh.sh--player .other-info-card .profile-field:nth-child(4) { grid-column: span 2; }
+.sh.sh--player .profile-field { min-width: 0; margin: 0 0 12px; }
+.sh.sh--player .other-info-card .profile-field { margin: 0; }
+.sh.sh--player .profile-label { display: block; margin-bottom: 5px; font-size: 10px; }
+.sh.sh--player :is(.profile-value-rect, .profile-input) { min-height: 35px; padding: 7px 10px; font-family: inherit; font-size: 12px; line-height: 1.6; }
+.sh.sh--player .profile-tabs { gap: 6px; margin: 0 0 16px; padding-bottom: 12px; }
+.sh.sh--player .profile-tabs button { min-height: 34px; padding: 7px 10px; font-size: 10px; }
+.sh.sh--player .format-toggle-btn { padding: 3px 7px; border: 1px solid #b4c0ce33; border-radius: 5px; background: #253039; color: #c3cbd3; font-size: 10px; }
+.sh.sh--player .event-list-container { height: auto; min-height: 0; margin: 0; }
+.sh.sh--player .event-main-header { margin: 0 0 16px; }
+.player-event-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+.player-event-toolbar label { color: #c6b480; font-size: 11px; }
+.sh.sh--player .player-event-toolbar input { width: min(100%, 340px); min-width: 0; padding: 10px 12px; border-radius: 9px; }
+.player-event-toolbar > span { margin-left: auto; color: #96a6b4; font-size: 10px; }
+.sh.sh--player .specific-event-container .event-details { gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sh.sh--player .specific-event-container .event-details > div { min-height: 100px; padding: 16px 18px; }
+.sh.sh--player .specific-event-container .event-details h3 { margin-bottom: 8px; font-size: 11px; }
+.sh.sh--player .specific-event-container .event-details p { font-size: 12px; }
+.sh.sh--player .event-specifics { gap: 14px; margin-top: 18px; }
+.sh.sh--player .event-specifics button { height: 112px; background: linear-gradient(130deg, #1b3d3e, #172d32); border-color: #70aaa14d; }
+.sh.sh--player .event-specifics .btn-content { gap: 10px; padding: 0; font-family: inherit; font-size: 13px; }
+.sh.sh--player .event-specifics svg { width: 28px; height: 28px; margin: 0; }
+
+@media (min-width: 901px) and (max-width: 1150px), (max-width: 760px) {
+  .sh.sh--player .dashboard-page-container, .sh.sh--player .profile-view { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .sh.sh--player .sp-page-heading { padding: 18px; gap: 12px; min-height: 0; }
+  .sh.sh--player .sp-page-heading h2 { font-size: 23px; }
+  .sh.sh--player .sp-heading-icon { flex-basis: 36px; height: 36px; }
+  .sh.sh--player .other-info-card .profile-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh.sh--player .other-info-card .profile-field:nth-child(4) { grid-column: auto; }
+  .sh.sh--player .specific-event-container .event-details { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Let the dashboard use the available desktop height at a readable size. */
+@media (min-width: 901px) {
+  .sh.sh--player-dashboard .breadcrumbs { display: none; }
+  .sh.sh--player-dashboard .sh-main { display: flex; flex-direction: column; height: 100dvh; padding-bottom: 18px; }
+  .sh.sh--player-dashboard .sh-page-content { display: flex; flex-direction: column; flex: 1; width: 100%; min-height: 0; }
+  .sh.sh--player-dashboard .sp-page-heading { flex: none; min-height: 0; padding: 16px 22px 22px; margin-bottom: 20px; gap: 18px; }
+  .sh.sh--player-dashboard .sp-heading-icon { flex-basis: 44px; height: 44px; }
+  .sh.sh--player-dashboard .sp-page-heading h2 { margin: 4px 0; font-size: 28px; }
+  .sh.sh--player-dashboard .sp-page-heading p { font-size: 13px; line-height: 1.5; }
+  .sh.sh--player-dashboard .dashboard-page-container { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: stretch; gap: 20px; }
+  .sh.sh--player-dashboard .dashboard-main-content { height: 100%; min-height: 0; }
+  .sh.sh--player-dashboard :is(.calendar-container, .upcoming-events) { display: flex; flex-direction: column; height: 100%; min-height: 0; padding: 20px; }
+  .sh.sh--player-dashboard .player-panel-heading { flex: none; margin-bottom: 16px; }
+  .sh.sh--player-dashboard .player-panel-heading h2 { font-size: 16px; }
+  .sh.sh--player-dashboard .player-panel-heading > span { font-size: 11px; }
+  .sh.sh--player-dashboard .custom-calendar { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__navigation { flex: none; height: 42px; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__navigation button { font-size: 15px; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__viewContainer { flex: 1; min-height: 0; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__viewContainer > div,
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__viewContainer > div > div { height: 100%; align-content: stretch; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__month-view > div > div { display: flex; flex-direction: column; height: 100%; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__month-view__weekdays { flex: none; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__month-view__weekdays__weekday { font-size: 11px; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__month-view__days { flex: 1; min-height: 0; align-content: stretch; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__tile { height: auto; min-height: 0; font-size: 15px; padding: 6px; }
+  .sh.sh--player-dashboard .upcoming-events ul { flex: 1; min-height: 0; grid-auto-rows: minmax(min-content, 1fr); gap: 10px; }
+  .sh.sh--player-dashboard .upcoming-events li { justify-content: center; gap: 7px; padding: 12px; }
+  .sh.sh--player-dashboard .upcoming-events li strong { margin: 0; font-size: 12px; }
+  .sh.sh--player-dashboard .player-match-title { font-size: 14px; }
+  .sh.sh--player-dashboard .player-match-teams { font-size: 13px; }
+  .sh.sh--player-dashboard .upcoming-events .location { font-size: 11px; }
+}
+
+@media (min-width: 901px) and (max-width: 1150px) {
+  .sh.sh--player-dashboard .dashboard-page-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sh.sh--player-dashboard :is(.calendar-container, .upcoming-events) { padding: 12px; }
+  .sh.sh--player-dashboard .player-panel-heading > span { display: none; }
+  .sh.sh--player-dashboard .upcoming-events li { padding: 8px; }
+  .sh.sh--player-dashboard .player-match-content { gap: 2px 6px; }
+  .sh.sh--player-dashboard .player-match-title { font-size: 12px; }
+  .sh.sh--player-dashboard .player-match-teams { font-size: 11px; }
+  .sh.sh--player-dashboard .upcoming-events li strong { font-size: 10px; }
+  .sh.sh--player-dashboard .upcoming-events .location { font-size: 10px; }
+  .sh.sh--player-dashboard .custom-calendar .react-calendar__navigation button { font-size: 13px; }
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .sh.sh--player-dashboard .sp-page-heading { padding: 12px 18px 18px; margin-bottom: 16px; }
+  .sh.sh--player-dashboard :is(.calendar-container, .upcoming-events) { padding: 16px; }
+  .sh.sh--player-dashboard .player-panel-heading { margin-bottom: 12px; }
+  .sh.sh--player-dashboard .upcoming-events li { gap: 5px; padding: 9px 10px; }
+  .sh.sh--player-dashboard .upcoming-events li strong { font-size: 11px; }
+  .sh.sh--player-dashboard .player-match-title { font-size: 13px; }
+  .sh.sh--player-dashboard .player-match-teams { font-size: 12px; }
+}
+
+@media (min-width: 901px) and (max-width: 1150px) and (max-height: 800px) {
+  .sh.sh--player-dashboard :is(.calendar-container, .upcoming-events) { padding: 12px; }
+  .sh.sh--player-dashboard .upcoming-events ul { gap: 6px; }
+  .sh.sh--player-dashboard .upcoming-events li { padding: 7px 8px; gap: 4px; }
+  .sh.sh--player-dashboard .player-match-title { font-size: 12px; }
+  .sh.sh--player-dashboard .player-match-teams { font-size: 11px; }
+  .sh.sh--player-dashboard .upcoming-events li strong { font-size: 10px; }
+}

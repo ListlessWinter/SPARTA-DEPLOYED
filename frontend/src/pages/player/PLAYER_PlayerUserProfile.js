@@ -84,8 +84,7 @@ const PlayerUserProfile = () => {
                 alt="Profile"
                 onError={(e) => { e.target.src = "/default-pfp.jpg"; }}
               />
-              <p><b>{player.playerName || "N/A"}</b></p>
-              <p>{player.institution}</p>
+              <div className="profile-identity-text"><p><b>{player.playerName || "N/A"}</b></p><p>{player.institution}</p></div>
             </div>
 
             <div className="profile-details">
@@ -203,6 +202,8 @@ const PlayerUserProfile = () => {
                 </div>
               </div>
             )}
+
+            {activeTab === "history" && <div className="profile-history-empty"><p>No history details are available for this profile.</p></div>}
 
             {activeTab === "documents" && (
               <div className="documents-section">

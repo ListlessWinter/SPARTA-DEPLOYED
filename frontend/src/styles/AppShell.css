@@ -6,7 +6,8 @@ body {
 .sh {
   --sh-side-w: 240px;
   --sh-top-h: 72px;
-  --sh-curtain-w: clamp(64px, 5.5vw, 96px);
+  --sh-curtain-w: clamp(96px, 8.5vw, 144px);
+  --sh-curtain-reach: clamp(32px, 3.5vw, 56px);
   --sh-navy-950: #0a0a0b;
   --sh-navy-900: #121213;
   --sh-navy-800: #19191c;
@@ -28,18 +29,18 @@ body {
   background: var(--sh-bg);
 }
 
-/* A slim theater curtain frames the workspace without covering controls. */
-.sh::after {
+/* Theater curtains frame the content while keeping controls clear. */
+.sh-topbar::after {
   content: "";
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 39;
-  width: var(--sh-curtain-w);
+  position: absolute;
+  top: -2px;
+  right: calc(-1 * var(--sh-curtain-w));
+  height: calc(100dvh + 4px);
+  z-index: 0;
+  width: calc(var(--sh-curtain-w) + var(--sh-curtain-reach));
   pointer-events: none;
-  /* Drawn for a left edge, so mirror it for the right */
-  background: url("../assets/curtain-side.svg") 0 0 / 100% 100% no-repeat;
+  /* Mirror the supplied left curtain to frame the right edge. */
+  background: url("../assets/decor/curtain-side.svg") 0 0 / 100% 100% no-repeat;
   transform: scaleX(-1);
   filter: drop-shadow(8px 0 14px rgba(0, 0, 0, 0.45));
 }
@@ -54,6 +55,13 @@ body {
     radial-gradient(50% 40% at 20% 100%, rgba(82, 82, 89, 0.12) 0%, transparent 70%),
     var(--sh-bg);
   background-attachment: fixed;
+}
+
+.sh.sh--dashboard {
+  --sh-bg: #171c22;
+  --sh-crumb: #b5a7ac;
+  --sh-crumb-link: #e1d2bc;
+  background: #171c22 url("../assets/decor/dashboard-stone.svg") center top / cover fixed no-repeat;
 }
 
 .sh *,
@@ -157,6 +165,43 @@ body {
   outline-offset: 2px;
 }
 
+.sh-nav-logout {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(112, 79, 37, 0.24);
+}
+
+.sh-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(126, 59, 40, 0.2);
+  border-radius: 7px;
+  color: #803c2e;
+  background: rgba(126, 59, 40, 0.05);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sh-logout svg { flex-shrink: 0; }
+
+.sh-logout:hover {
+  background: rgba(126, 59, 40, 0.12);
+  border-color: rgba(126, 59, 40, 0.4);
+}
+
+.sh-logout:focus-visible {
+  outline: 2px solid var(--sh-gold-400);
+  outline-offset: 2px;
+}
+
 .sh-sidebar-foot {
   margin-top: auto;
   display: flex;
@@ -183,64 +228,73 @@ body {
   position: fixed;
   top: 0;
   left: var(--sh-side-w);
-  right: 0;
+  right: var(--sh-curtain-w);
   z-index: 40;
   height: var(--sh-top-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 calc(28px + var(--sh-curtain-w)) 0 28px;
+  padding: 0 28px;
   color: var(--sh-text);
+  background: transparent;
+  border-bottom: 1px solid var(--sh-line);
+}
+
+.sh-topbar-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(14, 14, 15, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--sh-line);
+  pointer-events: none;
 }
 
 .sh-topbar::before {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 0;
-  width: calc(360px + var(--sh-curtain-w));
-  height: 62px;
+  top: -2px;
+  right: calc(-1 * var(--sh-curtain-w));
+  z-index: 1;
+  width: calc(464px + var(--sh-curtain-w));
+  aspect-ratio: 635 / 106;
   pointer-events: none;
-  background: url("../assets/curtain-top.svg") 0 0 / 100% 100% no-repeat;
+  background: url("../assets/decor/curtain-top.svg") 0 0 / 100% 100% no-repeat;
   filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.42));
 }
 
-/* Swirling vines across the top bar, behind its content */
-.sh-vines {
+/* The pillar's ivy winds above and below the bar, with its original shaded leaves. */
+.sh-ivy {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.72;
+  z-index: 1;
+  inset: -20px 0;
+  background: url("../assets/decor/ivy-wrap.svg") center / 420px 112px repeat-x;
+  opacity: 0.95;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.6));
   pointer-events: none;
-  /* Keep the title, date and profile button clear of leaves */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 300px, #000 420px, #000 calc(100% - 340px), transparent calc(100% - 240px));
-  mask-image: linear-gradient(90deg, transparent 0, transparent 300px, #000 420px, #000 calc(100% - 340px), transparent calc(100% - 240px));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 280px, #000 360px, #000 calc(100% - 230px), transparent calc(100% - 100px));
+  mask-image: linear-gradient(90deg, transparent 0, transparent 280px, #000 360px, #000 calc(100% - 230px), transparent calc(100% - 100px));
 }
 
 .sh-topbar-title,
 .sh-user {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* Sidebar drawn as a fluted marble column with an Ionic capital and attic base */
 @media (min-width: 901px) {
   .sh-sidebar {
-    padding-top: 104px;
+    padding-top: 80px;
     padding-bottom: 68px;
-    /* Marble column wrapped in ivy */
     background:
-      url("../assets/ivy-tile.svg") 0 60px / 100% auto repeat-y,
-      url("../assets/pillar-shaft.svg") 0 0 / 100% 100% no-repeat;
-    border-right: 2px solid rgba(174, 136, 38, 0.62);
-    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.3);
+      url("../assets/decor/pillar.svg") center top / calc(100% - 16px) 100% no-repeat,
+      radial-gradient(ellipse at 50% 12%, rgba(132, 101, 74, 0.16), transparent 65%),
+      repeating-linear-gradient(124deg, transparent 0 52px, rgba(232, 216, 190, 0.025) 53px, transparent 55px 120px),
+      linear-gradient(180deg, #22262d, #11161c 65%, #1b2027);
+    border-right: 1px solid rgba(218, 182, 89, 0.24);
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.3), inset -8px 0 20px rgba(0, 0, 0, 0.3);
   }
 
   .sh-sidebar::before {
@@ -253,6 +307,7 @@ body {
 
   .sh-capital,
   .sh-base {
+    display: none;
     position: absolute;
     left: 0;
     width: 100%;
@@ -326,15 +381,40 @@ body {
   }
 
   .sh-logo {
-    margin: 0 -4px;
-    padding: 8px 10px;
-    border-radius: 12px;
-    background: rgba(10, 10, 11, 0.9);
-    border: 1px solid rgba(180, 140, 39, 0.44);
-    box-shadow: 0 8px 18px rgba(30, 30, 33, 0.24);
+    position: absolute;
+    top: 2px;
+    left: 16px;
+    right: 16px;
+    height: clamp(26px, 4.8vh, 42px);
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .sh-logo img {
+    width: clamp(24px, 4.2vh, 36px);
+    height: clamp(24px, 4.2vh, 36px);
+    filter: none;
+  }
+
+  .sh .sh-logo span {
+    color: #3c3126;
+    font-size: clamp(16px, 2.8vh, 22px);
+    text-shadow: 0 1px rgba(255, 255, 255, 0.8);
+  }
+
+  .sh-logo:focus-visible {
+    outline: 2px solid #8e6f1f;
+    outline-offset: 2px;
   }
 
   .sh-meander {
+    width: calc(100% - 8px);
     margin: 0 4px 12px;
     color: #8e6f1f;
     opacity: 0.72;
@@ -345,21 +425,22 @@ body {
     z-index: 2;
     flex: 1;
     min-height: 0;
-    margin: 16px -4px 14px;
-    padding: 40px 10px 22px;
-    background: url("../assets/scroll-crest.svg") top center / 104px auto no-repeat;
+    margin: 8px -4px 14px;
+    padding: 0;
+    border-style: solid;
+    border-width: 48px 30px 30px;
+    border-image: url("../assets/decor/scroll.svg") 18% 16% 12% 16% fill / 48px 30px 30px 30px stretch;
     filter: drop-shadow(0 9px 11px rgba(17, 17, 18, 0.4));
   }
 
   .sh-scroll::before,
   .sh-scroll::after {
-    content: "";
+    content: none;
     position: absolute;
     left: -10px;
     right: -10px;
     z-index: 3;
     height: 30px;
-    background: url("../assets/scroll-rod.svg") 0 0 / 100% 100% no-repeat;
   }
 
   .sh-scroll::before {
@@ -374,24 +455,49 @@ body {
   .sh-scroll-paper {
     position: relative;
     z-index: 2;
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    min-height: 160px;
-    padding: 22px 14px;
+    min-height: 0;
+    padding: 6px 0;
+    overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior-x: none;
     scrollbar-width: thin;
     scrollbar-color: rgba(37, 37, 41, 0.45) transparent;
-    background: url("../assets/scroll-paper.svg") 0 0 / 100% 100% no-repeat;
   }
 
   .sh-scroll-paper::-webkit-scrollbar { width: 5px; }
   .sh-scroll-paper::-webkit-scrollbar-thumb { background: rgba(37, 37, 41, 0.42); border-radius: 6px; }
 
+  .sh-scroll-paper .sh-meander { flex-shrink: 0; }
+
+  .sh-scroll-paper .sh-nav { flex: 1 0 auto; }
+
   .sh-nav,
-  .sh-logo,
   .sh-sidebar-foot,
   .sh-scroll-paper {
     position: relative;
     z-index: 2;
+  }
+
+  .sh-logo {
+    z-index: 2;
+  }
+
+  .sh-nav,
+  .sh-nav li,
+  .sh-nav a,
+  .sh-nav a span {
+    min-width: 0;
+  }
+
+  .sh-nav a span {
+    overflow-wrap: anywhere;
+  }
+
+  .sh-nav a svg {
+    flex-shrink: 0;
   }
 
   .sh-column-vines {
@@ -411,7 +517,7 @@ body {
 }
 
 /* Over light pages the translucent bar would turn grey */
-.sh:not(.sh--dark) .sh-topbar {
+.sh:not(.sh--dark) .sh-topbar-surface {
   background: var(--sh-navy-900);
 }
 
@@ -558,6 +664,26 @@ body {
 .sh-main {
   margin-left: var(--sh-side-w);
   padding: calc(var(--sh-top-h) + 16px) calc(28px + var(--sh-curtain-w)) 32px 28px;
+}
+
+.sh-page-content {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Gold keywork from the supplied ornament sheet frames the page banners. */
+.sh .db-hero::after,
+.sh .arena-hero::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 64px;
+  height: 64px;
+  background: url("../assets/decor/gold-corner.svg") center / contain no-repeat;
+  transform: scaleX(-1);
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .sh .breadcrumbs {
@@ -745,9 +871,10 @@ body {
   .sh {
     --sh-top-h: 60px;
     --sh-curtain-w: 0px;
+    --sh-curtain-reach: 0px;
   }
 
-  .sh::after,
+  .sh-topbar::after,
   .sh-topbar::before,
   .sh-column-vines {
     display: none;
@@ -768,6 +895,8 @@ body {
 
   .sh-logo,
   .sh-meander,
+  .sh-capital,
+  .sh-base,
   .sh-sidebar-foot {
     display: none;
   }
@@ -795,6 +924,27 @@ body {
     text-align: center;
   }
 
+  .sh-nav .sh-nav-logout {
+    margin-top: 0;
+    padding-top: 0;
+    border: 0;
+  }
+
+  .sh-logout {
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 4px;
+    border: 0;
+    color: #e1a49b;
+    background: transparent;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .sh-logout:hover { background: rgba(126, 59, 40, 0.18); }
+
   .sh-nav a.active::before {
     left: 30%;
     right: 30%;
@@ -808,6 +958,14 @@ body {
   .sh-topbar {
     left: 0;
     padding: 0 16px;
+  }
+
+  .sh-ivy {
+    inset-block: -8px;
+    background-size: 280px 76px;
+    opacity: 0.65;
+    -webkit-mask-image: linear-gradient(90deg, transparent 120px, #000 180px, #000 calc(100% - 130px), transparent calc(100% - 70px));
+    mask-image: linear-gradient(90deg, transparent 120px, #000 180px, #000 calc(100% - 130px), transparent calc(100% - 70px));
   }
 
   .sh-topbar-title h1 {
@@ -843,69 +1001,15 @@ body {
   background: #d9b353;
 }
 
-/* Gold fills carry dark text */
-.sh-btn.primary,
-.sh-nav a.active {
+/* Dark lettering on solid gold; mobile tabs keep their light active label. */
+.sh-btn.primary {
   color: #0d0d10;
   text-shadow: none;
 }
 
-/* ===== Placeholder artwork (Canva previews, to be swapped for licensed files) ===== */
-
-/* Side curtain hangs the full height of the right edge; the topbar stops beside it */
-.sh::after {
-  top: 0;
-  background: url("../assets/placeholder/curtain-side.png") right top / auto 100% no-repeat;
-  transform: none;
-  filter: drop-shadow(-8px 0 14px rgba(0, 0, 0, 0.5));
-}
-
-.sh-topbar {
-  right: var(--sh-curtain-w);
-  padding-right: 28px;
-}
-
-/* Valance runs across the top-right and over the side curtain's top, joining the two */
-.sh-topbar::before {
-  right: calc(-1 * var(--sh-curtain-w));
-  width: calc(340px + var(--sh-curtain-w));
-  height: auto;
-  aspect-ratio: 334 / 56;
-  background: url("../assets/placeholder/curtain-top.png") 0 0 / 100% 100% no-repeat;
-  opacity: 1;
-}
-
 @media (min-width: 901px) {
-  /* Ivy-wrapped marble column (its own capital and base are in the artwork) */
-  .sh-sidebar {
-    background: url("../assets/placeholder/pillar.png") center / 100% 100% no-repeat;
-    border-right: 0;
-  }
-
-  .sh-capital,
-  .sh-base {
-    display: none;
-  }
-
-  /* Parchment scroll: rods keep their shape while the paper stretches */
-  .sh-scroll {
-    padding: 0;
-    background: none;
-    border-style: solid;
-    border-width: 41px 33px 29px 33px;
-    border-image: url("../assets/placeholder/scroll.png") 64 52 45 52 fill / 41px 33px 29px 33px stretch;
-  }
-
-  .sh-scroll::before,
-  .sh-scroll::after {
-    content: none;
-  }
-
-  .sh-scroll-paper {
-    padding: 6px 0;
-    background: none;
-    clip-path: none;
-    border: 0;
-    box-shadow: none;
+  .sh-nav a.active {
+    color: #0d0d10;
+    text-shadow: none;
   }
 }

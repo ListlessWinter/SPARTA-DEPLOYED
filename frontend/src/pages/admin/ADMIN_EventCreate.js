@@ -291,7 +291,7 @@ const CreateEvent = () => {
 
                 <div>
                   {coordinators.map((coord, idx) => (
-                    <div key={idx} style={{ marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+                    <div key={idx} className="coordinator-row">
 
                       <label>
                         Role:

@@ -1,0 +1,491 @@
+:root {
+  --ui-bg: #101419;
+  --ui-panel: #1b2027;
+  --ui-raised: #252b33;
+  --ui-input: #11161c;
+  --ui-text: #eeece6;
+  --ui-muted: #a7adb6;
+  --ui-gold: #dab659;
+  --ui-line: rgba(218, 182, 89, 0.2);
+  --ui-soft-line: rgba(181, 192, 208, 0.13);
+  --ui-panel-fill: linear-gradient(145deg, #252b33, #181d24);
+  --ui-hero-fill: radial-gradient(ellipse at 0 0, rgba(218, 182, 89, 0.1), transparent 65%), linear-gradient(135deg, #2b323b, #161b22);
+}
+
+body {
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  color-scheme: dark;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.sh,
+.sh.sh--dark,
+.sh.sh--dashboard {
+  --sh-bg: var(--ui-bg);
+  --sh-text: var(--ui-text);
+  --sh-muted: var(--ui-muted);
+  --sh-line: var(--ui-soft-line);
+  --sh-crumb: var(--ui-muted);
+  --sh-crumb-link: #e0d2b0;
+  color: var(--ui-text);
+  background: var(--ui-bg) url('../assets/decor/dashboard-stone.svg') center top / cover fixed no-repeat;
+}
+
+.sh .arena-page {
+  --arena-panel: var(--ui-panel);
+  --arena-panel-strong: var(--ui-raised);
+  --arena-border: var(--ui-line);
+  --arena-border-soft: var(--ui-soft-line);
+  --arena-gold: var(--ui-gold);
+  --arena-muted: var(--ui-muted);
+  color: var(--ui-text);
+}
+
+.sh .sh-page-content {
+  color: var(--ui-text);
+  color-scheme: dark;
+}
+
+.sh .sh-page-content :is(input, select, textarea, button, .event-form-container, .team-form-container, .game-forms, .feedback-container) {
+  font-family: inherit;
+}
+
+.sh .sh-page-content :is(h1, h2, h3, h4, label) {
+  color: inherit;
+}
+
+.sh .sh-page-content :is(
+  .calendar-container, .upcoming-events, .event-form-left, .event-form-right,
+  .team-form-container, .game-details, .game-organizers, .game-reqs,
+  .feedback-container, .feedback-contents, .player-main-card, .other-info-card,
+  .profile-form, .live-scores-content, .requirements-section, .no-teams-found,
+  .no-games-found, .organizer-box, .date-box, .location-box, .detail-box,
+  .no-matches-found, .game-register-content, .modal-content, .event-create-modal,
+  .team-edit-modal, .confirm-modal, .team-modal, .game-modal, .feedback-modal,
+  .dashboard-event-modal, .arena-event-card, .pantheon-card, .arena-panel,
+  .arena-form-card, .arena-approval-table-wrap, .event-modal, .modal,
+  .decline-modal, .no-players-message
+) {
+  color: var(--ui-text);
+  background: var(--ui-panel-fill);
+  border: 1px solid var(--ui-line);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.sh .sh-page-content :is(.db-hero, .arena-hero, .event-header, .event-form-header, .team-form-header, .game-header, .game-form-header) {
+  color: var(--ui-text);
+  background: var(--ui-hero-fill);
+  border-color: var(--ui-line);
+}
+
+.sh .db .db-title,
+.sh .arena-page .arena-eyebrow {
+  color: #e4c985;
+}
+
+.sh .sh-page-content :is(
+  input:not([type='checkbox']):not([type='radio']):not([type='color']), select, textarea
+),
+.register-container :is(input, select),
+.service-page-container :is(input, textarea) {
+  color: var(--ui-text);
+  background: var(--ui-input);
+  border: 1px solid var(--ui-soft-line);
+  border-radius: 8px;
+  color-scheme: dark;
+}
+
+.sh .sh-page-content :is(input, textarea)::placeholder,
+.register-container input::placeholder,
+.service-page-container input::placeholder {
+  color: #8e98a6;
+  opacity: 1;
+}
+
+.sh .sh-page-content :is(input, select, textarea):focus,
+.register-container :is(input, select):focus,
+.service-page-container :is(input, textarea):focus {
+  border-color: var(--ui-gold);
+  outline-color: var(--ui-gold);
+  box-shadow: 0 0 0 3px rgba(218, 182, 89, 0.12);
+}
+
+.sh .sh-page-content :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: #e48e82;
+}
+
+.sh .sh-page-content :is(option, .profile-value-rect, .profile-input, .req-group, .req-input, .dropdown, .menu-dropdown) {
+  color: var(--ui-text);
+  background: var(--ui-input);
+  border-color: var(--ui-soft-line);
+}
+
+.sh .sh-page-content .input-group label {
+  color: var(--ui-muted);
+  background: var(--ui-panel);
+}
+
+.sh .sh-page-content :is(.team-edit-modal, .event-form-left, .event-form-right, .game-details, .profile-form) label {
+  color: var(--ui-text) !important;
+}
+
+.sh .event-specifics :is(.btn-game, .btn-team, .btn-score, .btn-feedback) {
+  color: var(--ui-text);
+  background: var(--ui-panel-fill);
+  border: 1px solid var(--ui-line);
+  border-radius: 12px;
+}
+
+.sh .sh-page-content :is(table, .documents-table) {
+  color: var(--ui-text);
+  background: var(--ui-panel);
+  border-color: var(--ui-soft-line);
+}
+
+.sh .sh-page-content :is(thead th, .documents-table th) {
+  color: #e4c985;
+  background: var(--ui-raised);
+  border-color: var(--ui-soft-line);
+}
+
+.sh .sh-page-content :is(td, th) {
+  border-color: var(--ui-soft-line);
+}
+
+.sh .sh-page-content tbody tr:nth-child(even) {
+  background: rgba(203, 216, 235, 0.025);
+}
+
+.sh .sh-page-content tbody tr:hover {
+  background: rgba(218, 182, 89, 0.06);
+}
+
+:is(.sh, .main-container) .bracket-container .seed-team {
+  color: var(--ui-text) !important;
+  background: var(--ui-panel-fill) !important;
+  border-color: var(--ui-line) !important;
+}
+
+:is(.sh, .main-container) .bracket-container .score-box {
+  color: #e4c985;
+  background: var(--ui-input);
+}
+
+:is(.sh, .main-container) .bracket-container .seed-team.winner {
+  border-color: #74a98b !important;
+}
+
+:is(.sh, .main-container) .bracket-container .seed-team.loser {
+  border-color: #bf7979 !important;
+}
+
+:is(.sh, .main-container) .group-stage {
+  color: var(--ui-text);
+  background: var(--ui-panel-fill) !important;
+  border-color: var(--ui-line) !important;
+}
+
+.sh :is(.event-create-modal, .team-modal, .game-modal) > div,
+.sh :is(.role-selector, .dropdown-menu, .dropdown-item, .hover-modal, .metric-chip) {
+  color: var(--ui-text);
+  background: var(--ui-panel);
+  border-color: var(--ui-soft-line);
+}
+
+.sh :is(.event-create-modal, .team-modal, .game-modal, .modal, .event-modal, .decline-modal) :is(p, label),
+.main-container .modal :is(p, label) {
+  color: var(--ui-text);
+}
+
+.sh :is(.dropdown-item:hover, .dropdown li:hover, .menu-dropdown button:hover, .document-row:hover),
+.sh .react-calendar__tile:hover {
+  color: var(--ui-text);
+  background: var(--ui-raised);
+}
+
+.sh .react-calendar__tile--now {
+  box-shadow: inset 0 0 0 1px var(--ui-gold);
+}
+
+.sh .feedback-actions .cancel {
+  color: var(--ui-text);
+  background: var(--ui-raised);
+}
+
+.sh .loading-screen,
+.main-container .loading-screen {
+  color: var(--ui-text);
+  background: rgba(16, 20, 25, 0.92);
+}
+
+.sh .sh-page-content :is(
+  .lower-buttons button[type='submit'], .new-team-btn, .new-game-btn,
+  .game-register-button, .save-btn, .view-all-btn, .arena-primary-btn, .sh-btn.primary,
+  .add-coordinator-button, .upload-btn
+),
+.register-container .register-button,
+.service-page-container .submit-btn {
+  color: #15181c;
+  background: linear-gradient(135deg, #e2c778, #bd943f);
+  border: 1px solid #d3b265;
+  border-radius: 8px;
+}
+
+.sh .sh-page-content :is(.lower-buttons button[type='button'], .cancel-btn, .profile-tabs button) {
+  color: var(--ui-text);
+  background: var(--ui-raised);
+  border-color: var(--ui-soft-line);
+}
+
+.sh .sh-page-content .profile-tabs button.active {
+  color: #15181c;
+  background: var(--ui-gold);
+}
+
+/* Legacy player calendar and upcoming games use the same dark surfaces. */
+.sh .custom-calendar,
+.sh .custom-calendar .react-calendar__tile {
+  color: var(--ui-text);
+  background: transparent;
+}
+
+.sh .sh-page-content .react-calendar__navigation button {
+  color: var(--ui-text);
+  background: transparent;
+}
+
+.sh .sh-page-content .react-calendar__month-view__weekdays__weekday,
+.sh .upcoming-events .location {
+  color: var(--ui-muted);
+}
+
+.sh .upcoming-events :is(h3, strong, p) {
+  color: var(--ui-text);
+}
+
+.sh .upcoming-events li {
+  color: var(--ui-text);
+  background: var(--ui-input);
+  border-color: var(--ui-gold);
+}
+
+.sh .sh-page-content :is(.react-calendar__tile--has-event, .react-calendar__tile--event-range) {
+  color: var(--ui-text);
+  background: rgba(218, 182, 89, 0.09);
+}
+
+.sh .sh-page-content .react-calendar__tile--active {
+  color: #15181c !important;
+  background: linear-gradient(135deg, #e2c778, #bd943f) !important;
+}
+
+/* Public pages follow the same palette without changing event/team colors. */
+.main-container,
+.service-page-container,
+.register-container {
+  min-height: 100vh;
+  color: var(--ui-text);
+  background: var(--ui-bg) url('../assets/decor/dashboard-stone.svg') center / cover fixed;
+}
+
+.main-container :is(h1, h2, h3, p, .event-name),
+.service-page-container :is(h1, h2, h3, p, label),
+.register-container :is(h1, h2, h3, p, label) {
+  color: var(--ui-text);
+}
+
+.spectator-header,
+.spectator-main-header {
+  color: var(--ui-text);
+  background: var(--ui-hero-fill);
+  border-color: var(--ui-line);
+}
+
+.register-box,
+.service-page-container :is(.instructions-section, .form-section),
+.main-container :is(.spectator-event-item, .organizer-box, .date-box, .location-box, .modal, .no-games-found, .no-teams-found, .no-matches-found),
+.institution-list > button {
+  color: var(--ui-text);
+  background: var(--ui-panel-fill);
+  border: 1px solid var(--ui-line);
+  border-radius: 16px;
+}
+
+.main-container .spectator-logo,
+.service-page-container .spectator-logo {
+  background: var(--ui-raised);
+}
+
+.main-container :is(input, select, textarea) {
+  color: var(--ui-text);
+  background: var(--ui-input);
+  border-color: var(--ui-soft-line);
+}
+
+.register-container .register-form,
+.service-page-container .service-form {
+  color: var(--ui-text);
+}
+
+.register-container .register-image {
+  width: 128px;
+  max-width: 100%;
+}
+
+.register-container .register-brand {
+  margin: 20px 0 10px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 5px;
+  color: #e4c985;
+}
+
+.register-container .register-tagline {
+  max-width: 240px;
+  text-align: center;
+  color: var(--ui-muted);
+  line-height: 1.7;
+}
+
+.register-container .role-button {
+  color: var(--ui-muted);
+  border: 1px solid var(--ui-soft-line);
+  background: var(--ui-input);
+}
+
+.register-container .role-button.active {
+  color: #e4c985;
+  border-color: var(--ui-gold);
+  background: var(--ui-raised);
+}
+
+.register-container .switch-button {
+  color: var(--ui-gold);
+}
+
+.sh .sh-page-content :is(.event-create-maindiv, .team-create-maindiv, .game-create-maindiv, .live-scores-main-div) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sh .sh-page-content .event-container {
+  width: 100%;
+  margin: 0;
+}
+
+.sh .game-main-div {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 202px), 1fr));
+}
+
+.sh button.game-button {
+  color: var(--ui-text);
+  background: var(--ui-panel-fill);
+  border: 1px solid var(--ui-line);
+}
+
+.sh button.game-button:hover {
+  border-color: var(--ui-gold);
+}
+
+.sh .db-card {
+  min-width: 0;
+}
+
+.sh .db-card-head {
+  flex-wrap: wrap;
+}
+
+.sh .sh-page-content .event-form-container {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  width: 100%;
+  margin: 0;
+  padding: 20px;
+}
+
+.sh .event-form-container :is(.event-form-left, .event-form-right) {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.sh .coordinator-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sh .coordinator-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sh .coordinator-row label :is(input, select) {
+  min-width: 0;
+  max-width: calc(100% - 8px);
+  width: calc(100% - 8px);
+  box-sizing: border-box;
+}
+
+.sh .coordinator-row > button {
+  justify-self: start;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 1100px) {
+  .sh .sh-page-content .event-form-container {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sh .dashboard-page-container {
+    flex-wrap: wrap;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .sh .dashboard-page-container :is(.dashboard-main-content, .upcoming-events) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 640px) {
+  .sh .db-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sh .event-duration-inputs,
+  .sh .event-form-title:has(> button),
+  .sh .event-forms > div:has(> .event-form-title) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sh .event-form-container label > input {
+    max-width: calc(100% - 10px);
+    box-sizing: border-box;
+  }
+
+  .sh .coordinator-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sh .hover-modal {
+    max-width: calc(100vw - 80px);
+    box-sizing: border-box;
+  }
+}

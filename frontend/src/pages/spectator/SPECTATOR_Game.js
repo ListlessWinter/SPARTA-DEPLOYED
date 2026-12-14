@@ -28,9 +28,11 @@ const SpectatorGame = () => {
   );
 
   const gameIcons = {
+    Default: FaCircleQuestion,
     Basketball: GiBasketballBall,
     Volleyball: MdSportsVolleyball,
     Soccer: GiSoccerBall,
+    Football: GiSoccerBall,
     Futsal: GiSoccerBall,
     Badminton: GiTennisRacket,
     Baseball: BiSolidBaseball,
@@ -101,7 +103,7 @@ const SpectatorGame = () => {
         {filteredGames.length === 0 ? (
           <div className="no-games-found">
             <FaCircleQuestion size={40} />
-            <p style={{ textAlign: "center", width: "100%" }}>No games found.<br />Please click the " + Add Game " button to create a new game.</p>
+            <p style={{ textAlign: "center", width: "100%" }}>No games found.<br />Try another search or check back when games are scheduled.</p>
           </div>
         ) : (
           filteredGames.map(([combinedType, games]) => {

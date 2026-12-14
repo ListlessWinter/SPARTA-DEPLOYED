@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import "../styles/Service.css"
 import "../styles/Spectator.css"
 import { API_URL } from "../config";
@@ -60,61 +62,43 @@ export default function ServicePage() {
 
   return (
 
-    <div className="service-page-container">
-
-      <div className="spectator-header">
-        <div className="header-text">
-          SPARTA SERVICE REQUEST
-        </div>
-      </div>
-
-      <div className="logo-div">
-        <div className="logo-container">
-          <img src={spartaLogo} alt="SPARTA Logo" className="spectator-logo" />
-        </div>
-      </div>
+    <div className="service-page-container service-compact">
+      <header className="service-topbar"><div><Link className="service-brand" to="/register"><img src={spartaLogo} alt="" /><span><strong>SPARTA</strong><small>Institution requests</small></span></Link><Link className="service-back" to="/register"><ArrowLeft size={14} /> Back to registration</Link></div></header>
+      <div className="service-intro"><span>Institution onboarding</span><h1>Request an institution</h1><p>Help us bring your sporting community to SPARTA.</p></div>
 
       <div className="service-page-wrapper">
         <div className="instructions-section">
-          <h2>How to Add a New Institution</h2>
+          <h2>What to include</h2>
           <p>
-            Follow these steps to request a new institution to be added to the
-            SPARTA platform. Our team will review your request and add it to the
-            system.
+            Send the details below so our team can review your institution.
           </p>
 
           <ol className="instructions-list">
             <li>
-              <strong>Your Email:</strong> Fill in your contact email so we can
-              notify you of updates.
+              <strong>Contact email</strong> An address where we can send updates.
             </li>
             <li>
-              <strong>Message Body:</strong> Please provide the following details
-              about the institution:
+              <strong>Institution details</strong>
               <ul>
-                <li>Full official name of the institution.</li>
-                <li>Address (City, State/Province, Country).</li>
-                <li>Official website or a primary contact person (if known).</li>
+                <li>Official institution name.</li>
+                <li>Address: city, province/state, and country.</li>
+                <li>Official website or a contact person, if known.</li>
                 <li>Any other relevant details.</li>
               </ul>
             </li>
             <li>
-              <strong>Upload Attachment (Optional):</strong> You can attach a
-              supporting document, such as an official letter, logo, or brochure.
+              <strong>Supporting document (optional)</strong> An official letter, logo, or brochure can help.
             </li>
             <li>
-              <strong>Submit:</strong> Click "Send Request" and our admin team
-              will begin the verification process.
+              <strong>Send your request</strong> Our team will begin the verification process.
             </li>
           </ol>
 
-          <p>Please expect to receive a confirmation email within 3-5 business days.</p>
-          <hr />
-          <p>For further assistance, please contact our support team at <b>sparta.capstoneproject@gmail.com</b></p>
+          <div className="service-help"><p>Please expect a confirmation email within 3–5 business days.</p><p>Need help? <b>sparta.capstoneproject@gmail.com</b></p></div>
         </div>
 
         <div className="form-section">
-          <h2>Service Request Form</h2>
+          <h2>Institution request</h2>
           <form className="service-form" onSubmit={handleSubmit}>
 
             {/* Email Field  */}
@@ -132,10 +116,10 @@ export default function ServicePage() {
 
             {/* Body Field */}
             <div className="service-form-group">
-              <label htmlFor="body">Message Body (Institution Details)</label>
+              <label htmlFor="body">Institution details</label>
               <textarea
                 id="body"
-                rows="10"
+                rows="6"
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 placeholder="Please enter the institution's details as per the instructions given..."
@@ -145,20 +129,13 @@ export default function ServicePage() {
 
             <div className="service-form-group">
 
-              <div className="file-upload" style={{ width: "80%", margin: "5px auto" }}>
-                <input
-                  id="file-upload"
-                  name="file-upload"
-                  type="file"
-                  onChange={(e) => setFile(e.target.files[0])}
-                  style={{ display: "none" }}
-                />
-
-                <span>{file ? file.name : "No file chosen"}</span>
-
+              <span className="service-attachment-label">Supporting document <small>(optional)</small></span>
+              <div className="file-upload">
                 <label htmlFor="file-upload" className="upload-btn">
-                  Upload Attachment
+                  Choose file
+                  <input id="file-upload" name="file-upload" type="file" aria-label="Choose supporting document" onChange={(e) => setFile(e.target.files[0])} />
                 </label>
+                <span>{file ? file.name : "No file chosen"}</span>
               </div>
 
             </div>
@@ -168,7 +145,7 @@ export default function ServicePage() {
             </button>
 
             {message && (
-              <p className={`status-message ${status}`}>{message}</p>
+              <p className={`status-message ${status}`} role="status">{message}</p>
             )}
           </form>
         </div>

@@ -22,6 +22,7 @@ const PlayerSpecificEvent = () => {
   const [player, setPlayer] = useState(null);
 
   const user = JSON.parse(localStorage.getItem("auth"));
+  const userId = user?._id;
 
   // Fetch Event details
   useEffect(() => {
@@ -41,8 +42,8 @@ const PlayerSpecificEvent = () => {
   useEffect(() => {
     const fetchPlayer = async () => {
       try {
-        if (!user?._id) return;
-        const response = await fetch(`${API_URL}/api/players/${user._id}`);
+        if (!userId) return;
+        const response = await fetch(`${API_URL}/api/players/${userId}`);
         const data = await response.json();
         setPlayer(data);
       } catch (error) {
@@ -50,7 +51,7 @@ const PlayerSpecificEvent = () => {
       }
     };
     fetchPlayer();
-  }, [user]);
+  }, [userId]);
 
   // Game button nav
   const handleGameClick = () => {
@@ -59,6 +60,7 @@ const PlayerSpecificEvent = () => {
 
   // Team button nav
   const handleTeamClick = () => {
+    if (!player?.team) return;
     navigate(`/event/${encodeURIComponent(decodedName)}/team/${encodeURIComponent(player.team)}/players`);
   };
 
@@ -100,7 +102,7 @@ const PlayerSpecificEvent = () => {
 
         <div className="event-specifics">
 
-          <button className="btn-team" onClick={handleTeamClick}>
+          <button className="btn-team" onClick={handleTeamClick} disabled={!player?.team} title={!player?.team ? 'Join a team to view its roster' : undefined}>
             <div className="btn-content">
               <TiGroupOutline size={48} /> {/* Larger icon */}
               <span>Team</span>

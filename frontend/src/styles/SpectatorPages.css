@@ -1,0 +1,128 @@
+/* Shared public arena: stable navigation and compact content on every spectator route. */
+.sp-public-page.spec-shell { box-sizing: border-box; min-height: 100vh; padding-bottom: 40px; background-color: #10171d; }
+.spec-shell, .spec-shell input, .spec-shell button { font-family: 'Poppins', system-ui, sans-serif; }
+.spec-topbar { position: sticky; top: 0; z-index: 100; background: #10181ef5; border-bottom: 1px solid #c3ae7626; backdrop-filter: blur(14px); }
+.spec-topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: calc(100% - 64px); max-width: 1280px; min-height: 76px; margin: 0 auto; }
+.spec-brand { display: flex; align-items: center; gap: 10px; color: #e1c887; text-decoration: none; }
+.spec-brand img { width: 40px; height: 40px; object-fit: contain; }
+.spec-brand > span { display: flex; flex-direction: column; gap: 3px; }
+.spec-brand strong { font-family: 'Cinzel', Georgia, serif; font-size: 20px; letter-spacing: 2px; line-height: 1.2; }
+.spec-brand small { font-size: 9px; letter-spacing: 1px; color: #97a6b3; }
+.spec-navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+.spec-navigation a { padding: 9px 11px; color: #a3b2be; font-size: 11px; text-decoration: none; border: 1px solid transparent; border-radius: 8px; }
+.spec-navigation a:hover, .spec-navigation a.active { background: #23413e66; border-color: #7aafa02e; color: #e0c887; }
+.spec-signin { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid #cbb46a55; border-radius: 8px; color: #e0c887; font-size: 11px; text-decoration: none; }
+.spec-container { width: calc(100% - 64px); max-width: 1280px; margin: 24px auto 0; }
+.spec-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; color: #8795a4; font-size: 10px; }
+.spec-breadcrumbs a { color: #a1afbd; text-decoration: none; }
+.spec-breadcrumbs a:hover { color: #ddc789; }
+.spec-hero { display: flex; align-items: center; gap: 20px; min-height: 136px; margin: 0 0 24px; padding: 24px 28px; border: 1px solid #bca36533; border-radius: 18px; background: radial-gradient(ellipse at 0 0, #c3ae7610, transparent 65%), linear-gradient(130deg, #253039, #18232b); box-shadow: 0 10px 28px #0000001a; }
+.spec-hero-icon { display: grid; place-items: center; flex: 0 0 50px; height: 50px; border: 1px solid #d0b66e38; border-radius: 14px; background: #d0b66e08; color: #dcc385; }
+.spec-hero > div { flex: 1; min-width: 0; }
+.spec-eyebrow { color: #cbb77c; font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase; }
+.spec-hero h1 { margin: 7px 0 8px; color: #eef0e9; font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; letter-spacing: -.6px; line-height: 1.3; overflow-wrap: anywhere; }
+.spec-shell .spec-hero p { margin: 0; color: #a9b7c3; font-size: 12px; }
+.spec-view-label { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 6px 9px; border: 1px solid #99b9b027; border-radius: 20px; color: #9db7b0; font-size: 9px; }
+.spec-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; }
+.spec-toolbar > span { font-size: 11px; color: #99a9b7; }
+.spec-search { display: flex; align-items: center; gap: 10px; width: min(100%, 400px); padding: 0 12px; border: 1px solid #b4c4ce2b; border-radius: 9px; color: #a7b2bd; background: #111c23; }
+.spec-shell .spec-search input { min-width: 0; width: 100%; height: 42px; padding: 0; border: 0; outline: none; box-shadow: none; color: #e8ece8; background: transparent; font-size: 12px; }
+.spec-search:focus-within { outline: 2px solid #d6bb76; outline-offset: 2px; }
+.spec-institution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.spec-institution-card { display: flex; gap: 20px; align-items: flex-start; padding: 26px; color: #e8eee8; background: linear-gradient(130deg, #1d3b3e, #182c33); border: 1px solid #83b3a63d; border-radius: 16px; text-align: left; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.spec-institution-card:hover { border-color: #acd3bf99; background: linear-gradient(130deg, #264d4f, #20383f); }
+.spec-institution-icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; color: #ddc486; border: 1px solid #ddc48633; border-radius: 13px; background: #ddc48608; }
+.spec-institution-copy { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.spec-institution-copy strong { color: #e6ece5; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.spec-institution-copy > span { color: #a9bdc3; font-size: 11px; }
+.spec-institution-copy small { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: #d3bc7e; font-size: 11px; }
+.spec-shell .spec-body :is(.spectator-header, .logo-div, .page-title, .event-header, .game-header, .live-scores-header) { display: none; }
+.spec-shell .spec-body .teams-header-row > div:first-child { display: none; }
+.spec-shell .spec-body :is(.main-container, .spectator-specific-event-container, .teams-main-container, .team-players-container, .live-scores-main-div, .spectator-game-main-div) { width: 100%; max-width: none; min-height: 0; height: auto; margin: 0; padding: 0; background: none; }
+.spec-shell .spec-body :is(.event-details, .event-specifics, .spectator-game-header-row, .teams-header-row, .game-bracket-info) { width: 100%; max-width: none; height: auto; margin: 0 0 18px; }
+.spec-shell .spec-body .event-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border: 0; padding: 0; }
+.spec-shell .spec-body .event-details > div { min-width: 0; min-height: 112px; margin: 0; padding: 20px; border: 1px solid #bccbd61d; border-radius: 14px; background: linear-gradient(140deg, #253039, #1a242c); text-align: left; }
+.spec-shell .spec-body .event-details h3 { margin: 0 0 10px; color: #cdb87e; font-family: inherit; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; text-align: left; }
+.spec-shell .spec-body p { color: #aebdca; font-family: inherit; font-size: 12px; line-height: 1.7; }
+.spec-shell .spec-body .event-details p { margin: 4px 0; text-align: left; }
+.spec-shell .spec-body .event-specifics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.spec-shell .spec-body .event-specifics button { width: 100%; height: 112px; padding: 22px; border: 1px solid #83b3a63d; border-radius: 14px; color: #eaf0e8; background: linear-gradient(130deg, #1d3b3e, #182c33); font-family: inherit; cursor: pointer; }
+.spec-shell .spec-body .btn-content { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding: 0; font-size: 14px; }
+.spec-shell .spec-body .btn-content svg { width: 30px; height: 30px; margin: 0; color: #dfc78c; }
+.spec-shell .spec-body .event-specifics button:hover { border-color: #b6d8c6aa; background: linear-gradient(130deg, #264d4f, #20383f); }
+.spec-shell .spec-body :is(.spectator-game-header-row, .teams-header-row) { display: flex; justify-content: flex-start; padding: 0; gap: 12px; }
+.spec-shell .spec-body :is(.spectator-game-search-bar, .game-search-bar, .team-search-bar) { width: 100%; max-width: 400px; min-width: 0; min-height: 42px; margin: 0; padding: 10px 12px; border: 1px solid #b4c4ce2b; border-radius: 9px; color: #e3eae5; background: #111c23; font-family: inherit; font-size: 12px; }
+.spec-shell .spec-body .spectator-game-main-div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.spec-shell .spec-body .spectator-game-main-div > div { min-width: 0; margin: 0 !important; }
+.spec-shell .spec-body .game-button-container { max-width: none; }
+.spec-shell .spec-body button.game-button { height: 180px; padding: 22px; border: 1px solid #83b3a63d; border-radius: 14px; color: #e6ece7; background: linear-gradient(135deg, #1d3b3e, #182c33); font: inherit; font-size: 13px; gap: 12px; }
+.spec-shell .spec-body button.game-button svg { width: 40px; height: 40px; color: #ddc486; }
+.spec-shell .spec-body .teams-event { width: 100%; margin: 0; }
+.spec-shell .spec-body .team-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.spec-shell .spec-body .team-item { display: block; min-width: 0; width: 100%; margin: 0; }
+.spec-shell .spec-body .team-card { width: 100%; padding: 10px; border: 1px solid #b8c6d022; border-radius: 16px; background: #1b2831; }
+.spec-shell .spec-body .team-btn { width: 100%; height: 180px; position: relative; overflow: hidden; border: 0; border-radius: 10px; }
+.spec-shell .spec-body .team-name-overlay { position: absolute; inset: auto 0 0; padding: 14px; color: #eff3ed; background: #101c23d9; font-size: 13px; font-family: inherit; }
+.spec-shell .spec-body .team-players-header { gap: 16px; margin-bottom: 18px; }
+.spec-shell .spec-body :is(.team-players-team, .team-players-total, .team-ranking-event) { min-height: 112px; padding: 20px; border: 1px solid #b4c4d027; border-radius: 14px; }
+.spec-shell .spec-body .team-players-team { display: flex; align-items: center; background-image: linear-gradient(130deg, #111f29aa, #111f29cc); }
+.spec-shell .spec-body .team-players-team h2 { margin: 0; font-family: inherit; font-size: 24px; }
+.spec-shell .spec-body .team-players-table { margin-top: 0; border: 1px solid #aab9c422; border-radius: 14px; }
+.spec-shell .spec-body table { border: 0; }
+.spec-shell .spec-body :is(td, th) { padding: 14px 18px; border: 0; border-bottom: 1px solid #aab9c41a; font-family: inherit; }
+.spec-shell .spec-body th { color: #d2bc80; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; background: #26343e; }
+.spec-shell .spec-body td { color: #c0cdd6; font-size: 12px; background: #1b2831; }
+.spec-shell .spec-body .live-scores-container { width: 100%; margin: 0; }
+.spec-shell .spec-body .teams-list { display: grid; gap: 12px; }
+.spec-shell .spec-body .team-score { min-height: 84px; padding: 20px 24px; border: 1px solid #b2c2ce22; border-radius: 14px; background-image: linear-gradient(100deg, #11232dd6, #11232dbb); color: #edf0e8; font: inherit; font-size: 15px; }
+.spec-shell .spec-body .game-bracket-info { padding: 22px; border: 1px solid #bda96a33; border-radius: 14px; background: #1c2a33; }
+.spec-shell .spec-body .game-bracket-info h1 { margin: 0 0 12px; font-family: inherit; font-size: 22px; color: #e5ece6; }
+.spec-shell .spec-body .game-bracket-info h1 { text-decoration: none !important; text-transform: none; font-weight: 600; }
+.spec-shell .spec-body .game-bracket-info :is(p, span, strong) { font-family: inherit; }
+.spec-shell .spec-body > .bracket-container { padding: 24px; border: 1px solid #aab9c426; border-radius: 14px; background: #18242dd9; }
+.spec-shell .spec-body .bracket-container { max-width: 100%; overflow-x: auto; }
+.spec-shell .spec-body .bracket-container .seed-team { border-radius: 9px; border-color: #809c9f40 !important; background: linear-gradient(130deg, #233d42, #1c3038) !important; font-family: inherit; font-size: 12px; }
+.spec-shell .spec-body > .bracket-container { display: block; }
+.spec-shell .spec-body .bracket-container :is(.single-elim, .double-elim) { width: max-content; max-width: none; margin-inline: auto; padding: 14px; }
+.spec-shell .spec-body :is(.single-elim, .double-elim, .round-robin)::before { display: none; }
+.spec-shell .spec-body .bracket-container .seed-item { width: 100%; min-width: 175px; }
+.spec-shell .spec-body .bracket-container .seed-team { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left !important; }
+.spec-shell .spec-body .bracket-container :is(h2, h3) { font-family: inherit; font-size: 15px; color: #d9c58e; }
+.spec-shell .spec-body .loading-screen { position: relative; inset: auto; min-height: 220px; width: 100%; height: auto; padding: 28px; border: 1px solid #aab9c426; border-radius: 14px; background: #1b2831; font-family: inherit; }
+.spec-shell :is(a, button):focus-visible { outline: 2px solid #dfc37b; outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .spec-topbar-inner { flex-wrap: wrap; gap: 12px; padding-block: 14px; }
+  .spec-navigation { order: 3; justify-content: flex-start; width: 100%; }
+  .spec-signin { margin-left: auto; }
+  .spec-view-label { display: none; }
+}
+@media (max-width: 640px) {
+  .spec-topbar-inner, .spec-container { width: calc(100% - 32px); }
+  .spec-topbar-inner { min-height: 0; }
+  .spec-brand img { width: 32px; height: 32px; }
+  .spec-brand strong { font-size: 17px; }
+  .spec-navigation { gap: 3px; }
+  .spec-navigation a { padding: 7px 8px; font-size: 10px; }
+  .spec-container { margin-top: 18px; }
+  .spec-breadcrumbs { font-size: 9px; }
+  .spec-hero { align-items: flex-start; min-height: 0; padding: 20px 18px; gap: 14px; margin-bottom: 18px; }
+  .spec-hero-icon { flex-basis: 36px; height: 36px; border-radius: 10px; }
+  .spec-hero-icon svg { width: 22px; }
+  .spec-hero h1 { font-size: 23px; }
+  .spec-shell .spec-hero p { font-size: 11px; }
+  .spec-institution-card { padding: 20px; gap: 14px; }
+  .spec-institution-icon { flex-basis: 38px; height: 38px; }
+  .spec-institution-copy strong { font-size: 15px; }
+  .spec-shell .spec-body .event-details, .spec-shell .spec-body .event-specifics { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .spec-shell .spec-body .event-details > div { min-height: 0; padding: 18px; }
+  .spec-shell .spec-body .event-specifics button { height: 84px; padding: 18px; }
+  .spec-shell .spec-body .spectator-game-main-div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .spec-shell .spec-body button.game-button { height: 160px; padding: 16px 10px; font-size: 11px; }
+  .spec-shell .spec-body .team-players-header { flex-direction: column; }
+  .spec-shell .spec-body :is(.team-players-team, .team-players-total, .team-ranking-event) { min-width: 0; width: 100%; min-height: 0; flex: auto; }
+  .spec-shell .spec-body .team-score { padding: 16px; font-size: 12px; gap: 12px; }
+  .spec-shell .spec-body .rank-team { gap: 10px; min-width: 0; }
+  .spec-shell .spec-body .game-bracket-info h1 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .spec-institution-card { transition: none; } }

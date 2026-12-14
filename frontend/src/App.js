@@ -1,5 +1,7 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Route } from "react-router-dom";
 import BlockRoute from "../src/BlockRoute";
+import AnimatedRoutes from "./components/AnimatedRoutes";
+import SpectatorLayout from "./components/SpectatorLayout";
 
 //GENERAL
 import Login from "./pages/Login";
@@ -50,13 +52,18 @@ import SpectatorGameBracket from "./pages/spectator/SPECTATOR_GameBracket";
 import SpectatorScore from "./pages/spectator/SPECTATOR_LiveScore";
 import SpectatorTeams from "./pages/spectator/SPECTATOR_Teams";
 import SpectatorTeamPlayers from "./pages/spectator/SPECTATOR_TeamPlayers";
+import './styles/DarkTheme.css';
+import './styles/PagePolish.css';
+import './styles/PlayerPages.css';
+import './styles/SpectatorPages.css';
+import './styles/ServiceFit.css';
 
 const dummyToast = [{ icon: 'info', text: 'Data shown are dummy data. No real data are being used.' }];
 
 export default function App() {
   return (
     <Router>
-      <Routes>
+      <AnimatedRoutes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/service" element={<ServicePage />} />
@@ -94,6 +101,7 @@ export default function App() {
         <Route path="/pantheon/:eventName/ranking" element={<BlockRoute> <PlayerPantheonRanks /> </BlockRoute>} />
         <Route path="/pantheon/:eventName/:teamName/players" element={<BlockRoute> <PlayerPantheonTeam /> </BlockRoute>} />
         {/*Spectator*/}
+        <Route element={<SpectatorLayout />}>
         <Route path="/spectator/institution" element={<LandingPage />} />
         <Route path="/spectator/:institution" element={<AllEvent />} />
         <Route path="/spectator/:institution/:eventName/teams" element={<SpectatorTeams />} />
@@ -102,7 +110,8 @@ export default function App() {
         <Route path="/spectator/:institution/:eventName" element={<SpectatorSpecificEvent />} />
         <Route path="/spectator/:institution/:eventName/game" element={<SpectatorGame />} />
         <Route path="/spectator/:institution/:eventName/game/:game" element={<SpectatorGameBracket />} />
-      </Routes>
+        </Route>
+      </AnimatedRoutes>
     </Router>
   );
 }

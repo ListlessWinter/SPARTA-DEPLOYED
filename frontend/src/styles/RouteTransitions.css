@@ -1,0 +1,30 @@
+/* Reserve scrollbar space without animating the page shell or its dimensions. */
+html { scrollbar-gutter: stable; }
+.route-transition { min-height: 100vh; }
+
+.sh :is(.calendar-container, .upcoming-events, .game-button) {
+  transition-property: color, background-color, border-color, box-shadow;
+}
+
+/* The dashboard and every other page share this entrance and timing. */
+@keyframes page-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+[data-page-entrance],
+.spec-hero,
+.service-page-container :is(.service-intro, .instructions-section, .form-section),
+.register-container .register-box {
+  animation: page-rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--page-enter-delay, 0ms) backwards;
+}
+
+.service-page-container .instructions-section { --page-enter-delay: 80ms; }
+.service-page-container .form-section { --page-enter-delay: 160ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page-entrance],
+  .spec-hero,
+  .service-page-container :is(.service-intro, .instructions-section, .form-section),
+  .register-container .register-box { animation: none; }
+}

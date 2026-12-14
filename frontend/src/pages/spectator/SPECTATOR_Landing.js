@@ -1,60 +1,22 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import "../../styles/Spectator.css";
-import { API_URL } from "../../config";
-const spartaLogo = "/assets/SPARTA_Logo.svg";
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowUpRight, Landmark, Search } from 'lucide-react';
+import { API_URL } from '../../config';
 
 export default function LandingPage() {
-
-    useEffect(() => { document.title = "SPARTA | Spectator"; }, []);
-
-    const [institutions, setInstitutions] = useState([]);
-    const navigate = useNavigate();
-    useEffect(() => {
-        const fetchInstitutions = async () => {
-            try {
-                const res = await fetch(`${API_URL}/api/institutions`);
-                const data = await res.json();
-                setInstitutions(data);
-            } catch (err) {
-                console.error('Failed to fetch institutions:', err);
-            }
-        };
-        fetchInstitutions();
-    }, []);
-
-    const handleInstitutionClick = (institution) => {
-        navigate(`/spectator/${encodeURIComponent(institution.name)}`);
-    };
-
-    return (
-        <div className="main-container">
-
-            <div className="spectator-header">
-                <div className="header-text">
-                    SPARTA SPECTATOR LIVE VIEWING
-                </div>
-            </div>
-
-            <div className="logo-div">
-                <div className="logo-container">
-                    <img src={spartaLogo} alt="SPARTA Logo" className="spectator-logo" />
-                </div>
-            </div>
-
-            <h3 className="page-title">Select Your Institution</h3>
-
-            <div className="institution-list">
-
-                {institutions.map((institution) => (
-                    <button key={institution._id} className="institution-item"
-                        onClick={() => handleInstitutionClick(institution)}>
-                        <div className="institution-name">
-                            {institution.name}
-                        </div>
-                    </button>
-                ))}
-            </div>
-        </div>
-    );
-};
+  const [institutions, setInstitutions] = useState([]);
+  const [query, setQuery] = useState('');
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+  useEffect(() => {
+    document.title = 'SPARTA | Spectator';
+    let active = true;
+    fetch(`${API_URL}/api/institutions`).then(response => response.json()).then(data => { if (active) setInstitutions(Array.isArray(data) ? data : []); }).catch(error => console.error('Failed to fetch institutions:', error)).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+  const visible = institutions.filter(item => item.name.toLowerCase().includes(query.toLowerCase()));
+  return <section className="spec-institutions" aria-label="Institutions">
+    <div className="spec-toolbar"><label className="spec-search"><Search size={16} /><input type="search" aria-label="Search institutions" placeholder="Search institutions…" value={query} onChange={e => setQuery(e.target.value)} /></label><span>{loading ? 'Loading institutions…' : `${visible.length} ${visible.length === 1 ? 'institution' : 'institutions'}`}</span></div>
+    {loading ? <div className="ec-skeleton" aria-label="Loading institutions"><span /><span /></div> : visible.length ? <div className="spec-institution-grid">{visible.map(institution => <button type="button" key={institution._id} className="spec-institution-card" onClick={() => navigate(`/spectator/${encodeURIComponent(institution.name)}`)}><span className="spec-institution-icon"><Landmark size={26} strokeWidth={1.5} /></span><span className="spec-institution-copy"><strong>{institution.name}</strong><span>Events, teams, and live results</span><small>Explore events <ArrowUpRight size={14} /></small></span></button>)}</div> : <div className="ec-empty"><Landmark size={28} /><p>No institutions match your search.</p></div>}
+  </section>;
+}

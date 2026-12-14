@@ -314,7 +314,7 @@ const Dashboard = () => {
   const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
   return (
-    <MainLayout dark>
+    <MainLayout dark className="sh--dashboard">
       <div className="db">
 
         {/* Greeting */}
